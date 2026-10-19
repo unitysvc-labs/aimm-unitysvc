@@ -11,7 +11,6 @@ from ai_marketplace_monitor.notification import (
     PushNotificationConfig,
     notification_field,
 )
-from ai_marketplace_monitor.utils import hilight
 
 from .gateway import (
     API_KEY_ENV,
@@ -126,11 +125,7 @@ class UnitySVCNotificationConfig(SharedSection, PushNotificationConfig):
         )
         if not response.ok:
             raise GatewayError(self.url, response, self.api_key)
-
-        if logger:
-            logger.info(
-                f"""{hilight("[Notify]", "succ")} Sent {self.name} a message with title {hilight(title)} via {self.url}"""
-            )
+        # aimm logs the message it sent
         return True
 
 
