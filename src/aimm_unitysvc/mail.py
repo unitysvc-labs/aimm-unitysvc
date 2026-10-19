@@ -10,14 +10,14 @@ from typing import Any, ClassVar, Dict, Mapping, Type
 from ai_marketplace_monitor.email_notify import EmailPreset
 from ai_marketplace_monitor.utils import hilight
 
-from .gateway import API_KEY_ENV, API_KEY_PREFIX
+from .gateway import API_KEY_ENV, API_KEY_PREFIX, SharedSection, shared_settings
 
 SMTP_SERVER = "smtp.svcpass.com"
 SMTP_USERNAME = "smtp-to-mailbox"
 SMTP_FROM = "notify@svcpass.com"
 
 
-class UnitySVCEmailPreset(EmailPreset):
+class UnitySVCEmailPreset(SharedSection, EmailPreset):
     """Email through UnitySVC: the key is UNITYSVC_API_KEY unless the section sets api_key."""
 
     display_name = "UnitySVC"
@@ -62,6 +62,14 @@ class UnitySVCEmailPreset(EmailPreset):
                 f"delivers the email, e.g. {SMTP_USERNAME} (to the address registered "
                 "with UnitySVC) or a relay service."
             )
+
+    @classmethod
+    def section_defaults(
+        cls: Type["UnitySVCEmailPreset"], name: str, owned: Mapping[str, Any]
+    ) -> Dict[str, Any]:
+        """The key of ``[unitysvc]`` as the password (its gateway is not the SMTP relay)."""
+        shared = shared_settings(owned)
+        return {"smtp_password": shared["api_key"]} if "api_key" in shared else {}
 
     @classmethod
     def starter_config(cls: Type["UnitySVCEmailPreset"], name: str = "") -> str:

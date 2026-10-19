@@ -5,13 +5,20 @@ and UnitySVC picks the model and provider behind it, failing over when one is do
 """
 
 from dataclasses import dataclass
-from typing import Any, ClassVar, Dict, List, Type
+from typing import Any, ClassVar, Dict, List, Mapping, Type
 
 import requests  # type: ignore
 from ai_marketplace_monitor.ai import AIBackend, AIConfig, ListingImage
 from ai_marketplace_monitor.utils import hilight
 
-from .gateway import API_KEY_ENV, PROJECT_URL, GatewayError, gateway_url
+from .gateway import (
+    API_KEY_ENV,
+    PROJECT_URL,
+    GatewayError,
+    SharedSection,
+    gateway_url,
+    shared_settings,
+)
 
 # the path of the llm platform service on the gateway
 LLM_PATH = "/p/llm"
@@ -28,7 +35,7 @@ class UnitySVCAIConfig(AIConfig):
     requires_api_key: ClassVar[bool] = True
 
 
-class UnitySVCBackend(AIBackend):
+class UnitySVCBackend(SharedSection, AIBackend):
     """UnitySVC's ``llm`` platform service."""
 
     display_name = "UnitySVC"
@@ -41,6 +48,19 @@ class UnitySVCBackend(AIBackend):
     @classmethod
     def starter_config(cls: Type["UnitySVCBackend"], provider: str = "unitysvc") -> str:
         return f'[ai.{provider or "unitysvc"}]\n# api_key = "${{{API_KEY_ENV}}}"\nmodel = "{DEFAULT_TIER}"\n'
+
+    @classmethod
+    def section_defaults(
+        cls: Type["UnitySVCBackend"], name: str, owned: Mapping[str, Any]
+    ) -> Dict[str, Any]:
+        """The key of ``[unitysvc]``, and the llm service on its gateway."""
+        shared = shared_settings(owned)
+        defaults: Dict[str, Any] = {}
+        if "api_key" in shared:
+            defaults["api_key"] = shared["api_key"]
+        if "base_url" in shared:
+            defaults["base_url"] = f"{shared['base_url']}{LLM_PATH}"
+        return defaults
 
     @classmethod
     def option_help(cls: Type["UnitySVCBackend"]) -> Dict[str, Any]:

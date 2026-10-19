@@ -27,6 +27,20 @@ section uses it unless the section sets its own `api_key`.
 To use another UnitySVC gateway (e.g. a staging one), set `UNITYSVC_API_BASE_URL`, or
 `base_url` in a section.
 
+### One key for every section: `[unitysvc]`
+
+Instead of the environment, the config may say it once, in a `[unitysvc]` table:
+
+```toml
+[unitysvc]
+api_key = "${MY_UNITYSVC_KEY}"         # default: the environment variable UNITYSVC_API_KEY
+base_url = "https://api.svcpass.com"   # default: UNITYSVC_API_BASE_URL, else UnitySVC's own
+```
+
+Every UnitySVC `[ai.*]`, `[notification.*]` and `[email.*]` section that does not set its own
+key uses `api_key` (an email section as its SMTP password). The AI and notification sections
+use the gateway `base_url`; email always goes through UnitySVC's SMTP relay.
+
 ## Configure
 
 aimm finds the plugin of a section by its type key (`provider` for `[ai.*]` and `[email.*]`,
@@ -86,11 +100,13 @@ key: `UNITYSVC_API_KEY`, or the section's `api_key` (or `smtp_password`). A sect
 `smtp_server = "smtp.svcpass.com"`, or with a UnitySVC key as `smtp_password` and no server, is
 a UnitySVC section too, delivering to the mailbox unless it sets `smtp_username`.
 
-## To do
+## Upgrading from aimm 0.10
 
-- A shared `[unitysvc]` section (the key and gateway for every UnitySVC section) needs aimm's
-  config layer; until then, use `UNITYSVC_API_KEY` and `UNITYSVC_API_BASE_URL`, or set them
-  in each section.
+aimm 0.10 had UnitySVC built in. With this plugin installed, aimm 1.0 updates an old config
+the first time it reads it (keeping the old file as `config.toml.bak`): a user's
+`unitysvc_api_key` and `unitysvc_service` become a `[notification.unitysvc]` section (as
+`api_key` and `service`), and an email section with UnitySVC's SMTP server becomes
+`[email.unitysvc]`. Without the plugin, aimm names it as what these sections need.
 
 ## License
 

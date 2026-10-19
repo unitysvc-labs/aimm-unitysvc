@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from logging import Logger
-from typing import Any, ClassVar, Dict, List, Sequence, Type
+from typing import Any, ClassVar, Dict, List, Mapping, Sequence, Type
 
 import requests  # type: ignore
 from ai_marketplace_monitor.listing import Listing
@@ -18,8 +18,10 @@ from .gateway import (
     API_KEY_PREFIX,
     PROJECT_URL,
     GatewayError,
+    SharedSection,
     default_api_key,
     gateway_url,
+    shared_settings,
 )
 
 DEFAULT_SERVICE = "notify"
@@ -31,7 +33,7 @@ MAX_ATTACHMENTS = 10
 
 
 @dataclass
-class UnitySVCNotificationConfig(PushNotificationConfig):
+class UnitySVCNotificationConfig(SharedSection, PushNotificationConfig):
     """Send notifications through the UnitySVC gateway.
 
     The default ``notify`` service delivers to the UnitySVC inbox and to the notification
@@ -91,6 +93,13 @@ class UnitySVCNotificationConfig(PushNotificationConfig):
         ):
             raise ValueError("base_url must start with https:// or http://")
         self.base_url = self.base_url.rstrip("/")
+
+    @classmethod
+    def section_defaults(
+        cls: Type["UnitySVCNotificationConfig"], name: str, owned: Mapping[str, Any]
+    ) -> Dict[str, Any]:
+        """The key and the gateway of ``[unitysvc]``."""
+        return shared_settings(owned)
 
     @classmethod
     def starter_config(cls: Type["UnitySVCNotificationConfig"], name: str = "") -> str:

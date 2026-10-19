@@ -1,8 +1,16 @@
-"""What the UnitySVC providers share: the key, the gateway's address, and its errors."""
+"""What the UnitySVC providers share: the key, the gateway's address, and its errors.
+
+A config may have one ``[unitysvc]`` table, which the plugin owns: the ``api_key`` and the
+gateway (``base_url``) of every UnitySVC section that does not set its own::
+
+    [unitysvc]
+    api_key = "${UNITYSVC_API_KEY}"
+    base_url = "https://api.svcpass.com"
+"""
 
 import os
 import re
-from typing import Any
+from typing import Any, ClassVar, Dict, Mapping, Tuple, Type
 
 import requests  # type: ignore
 
@@ -17,6 +25,9 @@ API_KEY_RE = re.compile(r"svcpass_[A-Za-z0-9_-]+")
 REDACTED = "<redacted>"
 # where messages from aimm say they come from
 PROJECT_URL = "https://github.com/BoPeng/ai-marketplace-monitor"
+# the table of settings every UnitySVC section shares, and its options
+SHARED_SECTION = "unitysvc"
+SHARED_OPTIONS = ("api_key", "base_url")
 
 
 def default_api_key() -> str | None:
@@ -62,3 +73,43 @@ class GatewayError(RuntimeError):
         )
         self.status_code = response.status_code
         self.response = response
+
+
+def check_shared(value: Any) -> None:
+    """Check the ``[unitysvc]`` table; raise ValueError if it is wrong."""
+    if not isinstance(value, dict):
+        raise ValueError("[unitysvc] must be a table of options: api_key, base_url.")
+    unknown = sorted(set(value) - set(SHARED_OPTIONS))
+    if unknown:
+        raise ValueError(
+            f"[unitysvc] has no option {', '.join(unknown)}; its options are api_key and base_url."
+        )
+    for key, option in value.items():
+        if not isinstance(option, str) or not option.strip():
+            raise ValueError(f"[unitysvc] {key} must be a non-empty string.")
+    if "base_url" in value and not value["base_url"].startswith(("https://", "http://")):
+        raise ValueError("[unitysvc] base_url must start with https:// or http://")
+
+
+def shared_settings(owned: Mapping[str, Any]) -> Dict[str, str]:
+    """The ``[unitysvc]`` settings of a config (its owned tables), stripped; {} without one."""
+    value = owned.get(SHARED_SECTION)
+    if not isinstance(value, dict):
+        return {}
+    settings = {k: v.strip() for k, v in value.items() if isinstance(v, str) and v.strip()}
+    if "base_url" in settings:
+        settings["base_url"] = settings["base_url"].rstrip("/")
+    return settings
+
+
+class SharedSection:
+    """The ``[unitysvc]`` table, owned by every UnitySVC provider class.
+
+    A provider class gives its sections the shared values in ``section_defaults``.
+    """
+
+    owned_sections: ClassVar[Tuple[str, ...]] = (SHARED_SECTION,)
+
+    @classmethod
+    def check_owned(cls: Type["SharedSection"], name: str, value: Any) -> None:
+        check_shared(value)
