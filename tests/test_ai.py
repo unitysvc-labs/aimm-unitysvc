@@ -19,7 +19,7 @@ from ai_marketplace_monitor.ai import (
 )
 from ai_marketplace_monitor.listing import Listing
 from ai_marketplace_monitor.marketplaces.base import ItemConfig, MarketplaceConfig
-from ai_marketplace_monitor.plugins import resolve_provider
+from ai_marketplace_monitor.plugins import registry
 
 from aimm_unitysvc import ai as unitysvc_ai
 from aimm_unitysvc.ai import UnitySVCAIConfig, UnitySVCBackend
@@ -82,7 +82,7 @@ def test_section_name_selects_unitysvc(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_provider_key_selects_unitysvc() -> None:
     config = ai_section("mymodel", {"provider": "UnitySVC", "api_key": "svcpass_own"})
     assert isinstance(config, UnitySVCAIConfig) and config.api_key == "svcpass_own"
-    assert resolve_provider("ai", "mymodel", {"provider": "unitysvc"}) == "unitysvc"
+    assert registry("ai").resolve("mymodel", {"provider": "unitysvc"}) == "unitysvc"
 
 
 def test_a_sections_own_key_wins(monkeypatch: pytest.MonkeyPatch) -> None:

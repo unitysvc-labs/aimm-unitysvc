@@ -34,6 +34,13 @@ class UnitySVCAIConfig(AIConfig):
     api_key_env: ClassVar[str | None] = API_KEY_ENV
     requires_api_key: ClassVar[bool] = True
 
+    # how closely the model looks at the listing's photo (OpenAI's image detail)
+    image_detail: str = "low"
+
+    def handle_image_detail(self: "UnitySVCAIConfig") -> None:
+        if self.image_detail not in {"low", "high", "original", "auto"}:
+            raise ValueError("image_detail must be low, high, original, or auto.")
+
 
 class UnitySVCBackend(SharedSection, AIBackend):
     """UnitySVC's ``llm`` platform service."""
@@ -44,6 +51,7 @@ class UnitySVCBackend(SharedSection, AIBackend):
     )
     config_class = UnitySVCAIConfig
     default_model = DEFAULT_TIER
+    config: UnitySVCAIConfig
 
     @classmethod
     def starter_config(cls: Type["UnitySVCBackend"], provider: str = "unitysvc") -> str:
