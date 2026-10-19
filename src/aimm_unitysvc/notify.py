@@ -49,12 +49,6 @@ class UnitySVCNotificationConfig(SharedSection, PushNotificationConfig):
         "labs/msg-to-discord"
     )
     required_fields: ClassVar[List[str]] = ["api_key"]
-    # the names of aimm 0.x, when these options were set in [user.*] sections
-    option_aliases: ClassVar[Dict[str, str]] = {
-        "unitysvc_api_key": "api_key",
-        "unitysvc_service": "service",
-        "unitysvc_base_url": "base_url",
-    }
 
     api_key: str | None = notification_field(CHANNEL)
     service: str | None = notification_field(CHANNEL)

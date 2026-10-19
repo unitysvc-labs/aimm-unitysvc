@@ -47,7 +47,6 @@ def test_the_plugin_is_registered() -> None:
         ("inbox", {"type": "unitysvc"}),
         ("discord", {"type": "unitysvc", "service": "labs/msg-to-discord"}),
         ("phone", {"api_key": KEY}),  # by its options
-        ("phone", {"unitysvc_api_key": KEY}),  # aimm 0.x names
     ],
 )
 def test_the_sections_of_unitysvc(
@@ -57,22 +56,6 @@ def test_the_sections_of_unitysvc(
     section = notification_section(name, values)
     assert isinstance(section, UnitySVCNotificationConfig)
     assert section.api_key == KEY
-
-
-def test_old_option_names() -> None:
-    section = notification_section(
-        "discord",
-        {
-            "unitysvc_api_key": KEY,
-            "unitysvc_service": "labs/msg-to-discord",
-            "unitysvc_base_url": "https://api.staging.svcpass.com",
-        },
-    )
-    assert (section.api_key, section.service, section.base_url) == (  # type: ignore[attr-defined]
-        KEY,
-        "labs/msg-to-discord",
-        "https://api.staging.svcpass.com",
-    )
 
 
 def test_key_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:

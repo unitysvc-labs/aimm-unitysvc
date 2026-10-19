@@ -1,8 +1,7 @@
 """UnitySVC through aimm's engine: AI and notifications of two tenants, on a fake gateway.
 
-The base config shares one ``[unitysvc]`` gateway, ``[ai.unitysvc]`` and
-``[notification.unitysvc]``; each tenant's host values give its own key (``[unitysvc]
-api_key``), so that its AI requests and notifications are made for its own account.
+The base config shares one ``[unitysvc]`` gateway and key, ``[ai.unitysvc]`` and
+``[notification.unitysvc]``; each tenant's own file has its items and its ``[user]``.
 """
 
 from __future__ import annotations
@@ -15,14 +14,18 @@ import requests  # type: ignore
 from ai_marketplace_monitor.engine import Engine, EngineOptions, MemorySource
 from ai_marketplace_monitor.evaluations import NOTIFIED, REJECTED, iter_evaluations
 from ai_marketplace_monitor.seller import Seller
-from ai_marketplace_monitor.store import MemoryStore
-from ai_marketplace_monitor.testing import DemoMarketplace, demo_listing, install_demo_providers
+from ai_marketplace_monitor.testing import (
+    DemoMarketplace,
+    MemoryStore,
+    demo_listing,
+    install_demo_providers,
+)
 
 from aimm_unitysvc import UnitySVCBackend
 from aimm_unitysvc.testing import FakeGateway
 
-ALICE = "svcpass_" + "a" * 40
-BOB = "svcpass_" + "b" * 40
+KEY = "svcpass_" + "a" * 40
+OTHER = "svcpass_" + "b" * 40
 FAST: Dict[str, Any] = {
     "poll_interval": 0,
     "notify_settle": 0.005,
@@ -64,19 +67,20 @@ def gateway(monkeypatch: pytest.MonkeyPatch) -> Iterator[FakeGateway]:
 
 def base(gateway: FakeGateway) -> Dict[str, Any]:
     return {
-        "monitor": {"tenant_sections": ["item", "marketplace", "notification"]},
-        "unitysvc": {"base_url": gateway.url},
+        "monitor": {"tenant_sections": ["item", "marketplace", "notification", "user"]},
+        "unitysvc": {"base_url": gateway.url, "api_key": KEY},
         "marketplace": {"demo": {"search_city": "houston"}},
         "ai": {"unitysvc": {"model": "fast"}},
         "notification": {"unitysvc": {}},
     }
 
 
-def host(user: str, key: str) -> Dict[str, Any]:
-    """What the host sets for a tenant: its user, and the key of the user's account."""
+def tenant(**sections: Any) -> Dict[str, Any]:
+    """A tenant's file: an item, its user (notified through UnitySVC), and other sections."""
     return {
-        "unitysvc": {"api_key": key},
-        "user": {user: {"notify_with": ["notification.unitysvc"]}},
+        "item": {"bike": {"search_phrases": "bike"}},
+        "user": {"notify_with": ["unitysvc"]},
+        **sections,
     }
 
 
@@ -91,13 +95,10 @@ def stock(engine: Engine) -> None:
             marketplace.sellers[f"s{listing.id}"] = Seller(id=f"s{listing.id}", name="Pat")
 
 
-async def test_each_tenant_rates_and_is_notified_through_its_own_account(
-    gateway: FakeGateway,
-) -> None:
+async def test_each_tenant_is_rated_and_notified_through_unitysvc(gateway: FakeGateway) -> None:
     source = MemorySource(base(gateway))
-    item = {"item": {"bike": {"search_phrases": "bike"}}}
-    source.set("alice", item, host("alice", ALICE))
-    source.set("bob", item, host("bob", BOB))
+    source.set("alice", tenant())
+    source.set("bob", tenant())
     engine = Engine(source, EngineOptions(**FAST), store=MemoryStore())
     engine.open()
     assert engine.errors == {}
@@ -105,15 +106,18 @@ async def test_each_tenant_rates_and_is_notified_through_its_own_account(
     await engine.start()
     await engine.drain()
 
-    # each tenant's [ai.unitysvc] has its own key: an instance each
-    assert len(engine.instances(UnitySVCBackend)) == 2
-    for key, user in ((ALICE, "alice"), (BOB, "bob")):
-        requests_made = gateway.ai_requests(key)
-        assert len(requests_made) == 2
-        assert {r.body["model"] for r in requests_made} == {"fast"}
+    # the tenants share the base's [ai.unitysvc]: one instance
+    assert len(engine.instances(UnitySVCBackend)) == 1
+    requests_made = gateway.ai_requests(KEY)
+    # each tenant rates its own listings (its answers are its own)
+    assert len(requests_made) == 4
+    assert {r.body["model"] for r in requests_made} == {"fast"}
+    for user in ("alice", "bob"):
         records = {r.id: r.stage for r in iter_evaluations(engine.tenants[user].store)}
         assert records == {"1": NOTIFIED, "2": REJECTED}
-        [message] = gateway.notifications(key, service="notify")
+    messages = gateway.notifications(KEY, service="notify")
+    assert len(messages) == 2
+    for message in messages:
         assert message["title"] == "Found 1 new bike from demo"
         assert "Trek road bike" in message["body"]
         assert message["links"][0]["url"] == "https://demo.example/item/1"
@@ -122,32 +126,13 @@ async def test_each_tenant_rates_and_is_notified_through_its_own_account(
 
 async def test_a_tenant_file_cannot_set_the_key_or_an_ai_section(gateway: FakeGateway) -> None:
     source = MemorySource(base(gateway))
-    item = {"item": {"bike": {"search_phrases": "bike"}}}
-    source.set(
-        "keyed", {**item, "notification": {"unitysvc": {"api_key": BOB}}}, host("eve", ALICE)
-    )
-    source.set("ai", {**item, "ai": {"mine": {"provider": "unitysvc"}}}, host("eve", ALICE))
-    source.set("shared", {**item, "unitysvc": {"api_key": BOB}}, host("eve", ALICE))
+    source.set("keyed", tenant(notification={"unitysvc": {"api_key": OTHER}}))
+    source.set("ai", tenant(ai={"mine": {"provider": "unitysvc"}}))
+    source.set("shared", tenant(unitysvc={"api_key": OTHER}))
     engine = Engine(source, EngineOptions(**FAST), store=MemoryStore())
     engine.open()
     assert engine.tenants == {}
     assert "a secret" in engine.errors["keyed"][1]
     assert "[ai.mine]" in engine.errors["ai"][1]
     assert "[unitysvc]" in engine.errors["shared"][1]
-    engine.close()
-
-
-def test_a_shared_email_section_sends_with_each_tenants_key(gateway: FakeGateway) -> None:
-    config = base(gateway)
-    config["email"] = {"unitysvc": {"smtp_username": "smtp-to-mailbox"}}
-    source = MemorySource(config)
-    item = {"item": {"bike": {"search_phrases": "bike"}}}
-    source.set("alice", item, host("alice", ALICE))
-    source.set("bob", item, host("bob", BOB))
-    engine = Engine(source, EngineOptions(**FAST), store=MemoryStore())
-    engine.open()
-    assert engine.errors == {}
-    for user, key in (("alice", ALICE), ("bob", BOB)):
-        email = engine.tenants[user].config.email["unitysvc"]
-        assert (email.smtp_server, email.smtp_password) == ("smtp.svcpass.com", key)
     engine.close()

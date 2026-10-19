@@ -23,9 +23,6 @@ unitysvc = "aimm_unitysvc:UnitySVCBackend"
 [project.entry-points."ai_marketplace_monitor.notification"]
 unitysvc = "aimm_unitysvc:UnitySVCNotificationConfig"
 
-[project.entry-points."ai_marketplace_monitor.email"]
-unitysvc = "aimm_unitysvc:UnitySVCEmailPreset"
-
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
