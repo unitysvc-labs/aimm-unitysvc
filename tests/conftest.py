@@ -1,11 +1,11 @@
-"""Fixtures for all tests: no UnitySVC settings from the environment, no network."""
+"""Fixtures for all tests: no UnitySVC settings from the environment, no network.
 
-from pathlib import Path
-from typing import Any, Iterator
+aimm keeps nothing global: answers are cached only in a store the test gives (none here).
+"""
+
+from typing import Any
 
 import pytest
-from ai_marketplace_monitor import ai, evaluations, listing, seller, utils
-from diskcache import Cache  # type: ignore
 
 KEY = "svcpass_" + "a1" * 26
 
@@ -31,16 +31,6 @@ def environment(monkeypatch: pytest.MonkeyPatch) -> None:
     """Tests set UNITYSVC_API_KEY and UNITYSVC_API_BASE_URL themselves."""
     monkeypatch.delenv("UNITYSVC_API_KEY", raising=False)
     monkeypatch.delenv("UNITYSVC_API_BASE_URL", raising=False)
-
-
-@pytest.fixture(autouse=True)
-def aimm_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Cache]:
-    """aimm caches AI answers: in a cache of the test's own."""
-    local = Cache(str(tmp_path / "aimm-cache"))
-    for module in (utils, listing, seller, evaluations, ai):
-        monkeypatch.setattr(module, "cache", local)
-    yield local
-    local.close()
 
 
 @pytest.fixture(autouse=True)

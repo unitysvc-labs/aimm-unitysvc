@@ -100,6 +100,37 @@ key: `UNITYSVC_API_KEY`, or the section's `api_key` (or `smtp_password`). A sect
 `smtp_server = "smtp.svcpass.com"`, or with a UnitySVC key as `smtp_password` and no server, is
 a UnitySVC section too, delivering to the mailbox unless it sets `smtp_username`.
 
+## Hosted
+
+In a hosted aimm (one engine for many users), the deployment's base config has the shared
+sections, without a key:
+
+```toml
+[unitysvc]
+base_url = "https://api.svcpass.com"
+[ai.unitysvc]
+[notification.unitysvc]
+```
+
+and the host gives each user's key as a host value (`tenants/<id>.host.toml`, which users
+never edit), so that AI requests and notifications are billed to, and delivered for, that
+user:
+
+```toml
+[unitysvc]
+api_key = "svcpass_..."
+[user.u3k9x2]
+notify_with = ["notification.unitysvc"]
+```
+
+A user's own file cannot set a key: aimm rejects any secret in it.
+
+## Testing
+
+`aimm_unitysvc.testing.FakeGateway` is a fake UnitySVC gateway on 127.0.0.1 (AI and
+notification services) that records each request and the key it carried; set it as
+`[unitysvc] base_url`.
+
 ## Upgrading from aimm 0.10
 
 aimm 0.10 had UnitySVC built in. With this plugin installed, aimm 1.0 updates an old config
