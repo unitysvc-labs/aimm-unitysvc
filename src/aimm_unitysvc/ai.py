@@ -80,6 +80,20 @@ class UnitySVCBackend(SharedSection, AIBackend):
             "api_key": f"The UnitySVC API key; by default the environment variable {API_KEY_ENV}.",
         }
 
+    @classmethod
+    def configure_tools(cls: Type["UnitySVCBackend"], provider: str) -> List[Dict[str, Any]]:
+        """The tools of aimm's configure chat: list the models, check the key."""
+        from .configure import ai_tools
+
+        return ai_tools()
+
+    @classmethod
+    def playbook(cls: Type["UnitySVCBackend"], kind: str) -> str:
+        """How to set up a UnitySVC ``[ai.*]`` section, for aimm's configure chat."""
+        from .configure import AI_PLAYBOOK
+
+        return AI_PLAYBOOK if kind == "ai" else ""
+
     @property
     def url(self: "UnitySVCBackend") -> str:
         """The chat completions endpoint: of the section's base_url, else of the gateway."""

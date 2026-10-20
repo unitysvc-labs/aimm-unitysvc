@@ -98,6 +98,22 @@ class UnitySVCNotificationConfig(SharedSection, PushNotificationConfig):
     def starter_config(cls: Type["UnitySVCNotificationConfig"], name: str = "") -> str:
         return f'[notification.{name or "unitysvc"}]\ntype = "unitysvc"\n# service = "notify"\n'
 
+    @classmethod
+    def configure_tools(
+        cls: Type["UnitySVCNotificationConfig"], provider: str
+    ) -> List[Dict[str, Any]]:
+        """The tools of aimm's configure chat: find a delivery service, check the key."""
+        from .configure import notification_tools
+
+        return notification_tools()
+
+    @classmethod
+    def playbook(cls: Type["UnitySVCNotificationConfig"], kind: str) -> str:
+        """How to set up a UnitySVC ``[notification.*]`` section, for aimm's configure chat."""
+        from .configure import NOTIFICATION_PLAYBOOK
+
+        return NOTIFICATION_PLAYBOOK if kind == "notification" else ""
+
     @property
     def url(self: "UnitySVCNotificationConfig") -> str:
         """The service's address on the gateway."""

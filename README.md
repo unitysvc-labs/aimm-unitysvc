@@ -84,6 +84,15 @@ service = "labs/msg-to-discord"
 To have the alerts and the daily digest by email, set an email destination in your UnitySVC
 notification preferences: `notify` delivers there too.
 
+### In the configure chat
+
+With [aimm-configure](https://github.com/BoPeng/aimm-configure) installed, the chat's AI can
+look up what these sections need, without changing anything at UnitySVC:
+`unitysvc.list_models` (the tiers and models of the AI service, and which take images),
+`unitysvc.find_service` (the services that deliver messages, and your enrollments in them,
+for `service`), and `unitysvc.check_key` / `unitysvc.check_channel_key` (whether UnitySVC
+accepts the key).
+
 ## Hosted
 
 In a hosted aimm (one engine for many users, one configuration file each), the deployment's
