@@ -1,6 +1,6 @@
 [project]
 name = "aimm-unitysvc"
-version = "0.2.0"
+version = "0.1.2"
 description = "UnitySVC AI, notifications and email for AI Marketplace Monitor"
 readme = "README.md"
 authors = [{ name = "Bo Peng", email = "ben.bob@gmail.com" }]
@@ -12,7 +12,7 @@ classifiers = [
   "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3",
 ]
-dependencies = ["aimm-core>=0.2.0,<1", "aimm-email>=0.2.0,<1", "requests>=2.30.0"]
+dependencies = ["aimm-core>=0.1.1,<1", "aimm-email>=0.1.1,<1", "requests>=2.30.0"]
 
 [project.urls]
 Homepage = "https://github.com/unitysvc-labs/aimm-unitysvc"
