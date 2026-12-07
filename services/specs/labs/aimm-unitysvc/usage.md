@@ -9,7 +9,7 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
 1. **Fund your wallet.** Register a UnitySVC account and add funds. This is a premium service.
 2. **Choose how you sign in to your instance:** the **Web UI username** and **password** (at least 12 characters) of the enrollment. The password cannot be retrieved; if you forget it, set a new one in the enrollment's parameters. To have less to remember, you can use the same values as your Facebook login.
 3. **Set where aimm reaches you:** choose your notification destination on your **Profile** page. Without one, alerts appear in your UnitySVC inbox only.
-4. **Enroll** with a UnitySVC API key (**Developer > API Keys**) allowed to use the `llm` and `notify` services. Optional: your eBay App ID and Cert ID (needed for eBay searches), and your Facebook username and password (helps the Facebook login).
+4. **Enroll** with a UnitySVC API key (**Developer > API Keys**) allowed to use the `llm` and `notify` services. Optional: your Facebook username and password, which help the Facebook login.
 5. **Open your instance** and say what you are looking for in the configure chat or the config editor.
 
 ## Cost
