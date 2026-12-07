@@ -17,6 +17,11 @@ one UnitySVC account and one key:
 pip install aimm-unitysvc
 ```
 
+## Docker
+
+[docker-compose/](docker-compose/README.md) runs aimm with this plugin, eBay, the web UI and
+the rest, from the image `ghcr.io/unitysvc-labs/aimm-unitysvc`.
+
 ## Your key
 
 Create an API key in your UnitySVC account and set it as `UNITYSVC_API_KEY`. Every UnitySVC

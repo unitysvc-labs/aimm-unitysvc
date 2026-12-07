@@ -1,0 +1,79 @@
+# Docker Compose
+
+`ghcr.io/unitysvc-labs/aimm-unitysvc` is AI Marketplace Monitor set up for UnitySVC: aimm with
+its web UI, configure chat and MCP server, the UnitySVC AI and notifications of this
+repository, eBay, Facebook Marketplace, and the browser Facebook needs (Chromium on a virtual
+display, shown on the web UI's Browser page for a login or a CAPTCHA).
+
+The image is private. aimm-facebook is a personal project for personal use only: do not make
+this image public, or give it to others, while Facebook is in it.
+
+- `docker-compose.yml`: aimm, its web UI on port 8467, and its data in `./data`. Use it as is.
+- `.env.example`: copy it to `.env` and fill in your keys and settings.
+- `docker-compose.traefik.yml`: save it as `docker-compose.override.yml` to serve aimm through
+  Traefik.
+
+## Run
+
+Sign in to the registry once, with a token that has `read:packages`:
+
+```bash
+docker login ghcr.io -u YOUR_GITHUB_USER
+```
+
+```bash
+cp .env.example .env && chmod 600 .env   # then edit .env
+docker compose up -d
+```
+
+Open <http://localhost:8467> and sign in with `AIMM_WEBUI_USERNAME` and `AIMM_WEBUI_PASSWORD`.
+Without a password, sign in as `admin` with the one generated in `data/webui-password`.
+Add what to look for in the web UI, or with the configure chat:
+
+```bash
+docker compose exec aimm aimm configure
+```
+
+On the first start the container writes `data/config.toml` with UnitySVC as the AI and the
+notification channel, eBay if its keys are set, and Facebook if its username, password and
+search city are set; otherwise their sections are there, commented out. The file is yours after that: it is never
+rewritten.
+
+MCP clients (Claude Code, Codex) connect at `http://localhost:8467/mcp` with the token in
+`data/mcp-token`.
+
+## On a cluster
+
+One container per user, each with that user's own settings:
+
+| Setting | Value |
+| --- | --- |
+| Port | `8467` (HTTP; put TLS in front, and keep the `Host` header) |
+| Storage | a persistent volume at `/data`, or the config and history are lost at a restart |
+| `AIMM_WEBUI_USERNAME`, `AIMM_WEBUI_PASSWORD` | the user's choice; set the password, as a user cannot read the generated one |
+| `UNITYSVC_API_KEY` | the user's customer API key: AI and notifications are made for and billed to that account |
+| `UNITYSVC_API_BASE_URL`, `UNITYSVC_API_URL` | only for another gateway and control-plane API (e.g. staging) |
+
+Chromium needs memory and a `/dev/shm` larger than Docker's 64 MB.
+
+## Build
+
+From the repository's root:
+
+```bash
+docker/build.sh --load -t aimm-unitysvc
+```
+
+and set `AIMM_IMAGE=aimm-unitysvc` in `.env`. `docker/sources.txt` pins the commit of each aimm
+package; change a commit there to update the image. `WITH_FACEBOOK=0` builds without Facebook.
+
+## Publish
+
+The `docker` workflow builds and pushes the image (amd64 and arm64) for a `vX.Y.Z` tag, which
+also moves `latest`. The other repositories are private, so it needs two repository secrets,
+each a fine-grained token with read access to **Contents**:
+
+| Secret | Repositories |
+| --- | --- |
+| `AIMM_SOURCES_TOKEN` | unitysvc-labs: ai-marketplace-monitor, aimm-webui, aimm-configure, aimm-mcp, aimm-browser, aimm-ebay |
+| `FACEBOOK_SOURCE_TOKEN` | BoPeng/aimm-facebook |

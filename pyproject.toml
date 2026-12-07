@@ -118,3 +118,7 @@ convention = "google"
 
 [tool.black]
 line-length = 99
+
+# the Docker image's files are not part of the package
+[tool.hatch.build.targets.sdist]
+exclude = ["docker", "docker-compose", "tests/test_docker_seed_config.py", ".github"]
