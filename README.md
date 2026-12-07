@@ -6,8 +6,9 @@ aimm searches marketplaces for the items you describe, has an AI rate the listin
 and tells you about the good ones. This plugin lets aimm do all of that through UnitySVC, with
 one UnitySVC account and one key:
 
-- **AI**: UnitySVC's AI gateway rates listings and writes the daily digest. You choose a
-  capability tier; UnitySVC picks the model behind it and fails over when one is down.
+- **AI**: the AI you chose on your UnitySVC profile rates listings and writes the daily
+  digest: the platform's balanced model by default, or your own OpenAI or Anthropic key. An
+  AI section may name a capability tier instead.
 - **Notifications**: alerts in your UnitySVC inbox and wherever your UnitySVC notification
   preferences send them (email among them), or through a UnitySVC service such as Discord.
 
@@ -54,7 +55,7 @@ sections as you like.
 
 ```toml
 [ai.unitysvc]
-model = "balanced"        # the capability tier, e.g. fast, balanced (default) or premium
+# model = "fast"          # unset: your profile's AI (/ai); else a tier: fast, balanced, premium
 # api_key = "${UNITYSVC_API_KEY}"
 
 # another tier, for the items that name it in their `ai` option

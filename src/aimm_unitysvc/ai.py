@@ -6,6 +6,7 @@ and UnitySVC picks the model and provider behind it, failing over when one is do
 
 from dataclasses import dataclass
 from typing import Any, ClassVar, Dict, List, Mapping, Type
+from urllib.parse import urlsplit
 
 import requests  # type: ignore
 from aimm_core.ai import AIBackend, AIConfig, ListingImage
@@ -20,7 +21,10 @@ from .gateway import (
     shared_settings,
 )
 
-# the path of the llm platform service on the gateway
+# /ai answers with the AI the user chose on their UnitySVC profile (the platform's balanced
+# tier if they chose none), whatever model is asked
+AI_PATH = "/ai"
+# the path of the llm platform service on the gateway, for a section that names a tier
 LLM_PATH = "/p/llm"
 DEFAULT_TIER = "balanced"
 # seconds a request may take when the section sets no timeout
@@ -43,7 +47,7 @@ class UnitySVCAIConfig(AIConfig):
 
 
 class UnitySVCBackend(SharedSection, AIBackend):
-    """UnitySVC's ``llm`` platform service."""
+    """UnitySVC's AI: the user's own choice (``/ai``), or a tier of the ``llm`` service."""
 
     display_name = "UnitySVC"
     type_description = (
@@ -55,27 +59,28 @@ class UnitySVCBackend(SharedSection, AIBackend):
 
     @classmethod
     def starter_config(cls: Type["UnitySVCBackend"], provider: str = "unitysvc") -> str:
-        return f'[ai.{provider or "unitysvc"}]\n# api_key = "${{{API_KEY_ENV}}}"\nmodel = "{DEFAULT_TIER}"\n'
+        return f'[ai.{provider or "unitysvc"}]\n# api_key = "${{{API_KEY_ENV}}}"\n# model = "{DEFAULT_TIER}"\n'
 
     @classmethod
     def section_defaults(
         cls: Type["UnitySVCBackend"], name: str, owned: Mapping[str, Any]
     ) -> Dict[str, Any]:
-        """The key of ``[unitysvc]``, and the llm service on its gateway."""
+        """The key and the gateway of ``[unitysvc]``."""
         shared = shared_settings(owned)
         defaults: Dict[str, Any] = {}
         if "api_key" in shared:
             defaults["api_key"] = shared["api_key"]
         if "base_url" in shared:
-            defaults["base_url"] = f"{shared['base_url']}{LLM_PATH}"
+            defaults["base_url"] = shared["base_url"]
         return defaults
 
     @classmethod
     def option_help(cls: Type["UnitySVCBackend"]) -> Dict[str, Any]:
         return {
             "model": (
-                "A UnitySVC capability tier such as fast, balanced (the default) or premium, "
-                "not a model name: UnitySVC picks the model."
+                "Leave unset to use the AI chosen on the UnitySVC profile (the platform's "
+                "balanced tier by default, or the user's own provider key). Else a UnitySVC "
+                "capability tier such as fast, balanced or premium: UnitySVC picks the model."
             ),
             "api_key": f"The UnitySVC API key; by default the environment variable {API_KEY_ENV}.",
         }
@@ -96,9 +101,15 @@ class UnitySVCBackend(SharedSection, AIBackend):
 
     @property
     def url(self: "UnitySVCBackend") -> str:
-        """The chat completions endpoint: of the section's base_url, else of the gateway."""
-        base_url = self.config.base_url or f"{gateway_url()}{LLM_PATH}"
-        return f"{base_url.rstrip('/')}/chat/completions"
+        """The chat completions endpoint.
+
+        A base_url with a path names the service itself. Without one (or with none at all)
+        a section that sets a model asks the llm service, and one that does not asks /ai.
+        """
+        base_url = (self.config.base_url or gateway_url()).rstrip("/")
+        if not urlsplit(base_url).path:
+            base_url += LLM_PATH if self.config.model else AI_PATH
+        return f"{base_url}/chat/completions"
 
     def connect(self: "UnitySVCBackend") -> None:
         if self.client is None:

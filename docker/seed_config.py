@@ -12,9 +12,10 @@ HEADER = """\
 # AI Marketplace Monitor with UnitySVC. Edit it here or in the web UI.
 # ${NAME} reads the environment variable NAME (.env of the compose file).
 
-# AI ratings and digests, by UnitySVC (UNITYSVC_API_KEY). model: fast, balanced or premium
+# AI ratings and digests, by UnitySVC (UNITYSVC_API_KEY): the AI chosen on your UnitySVC
+# profile (by default the platform's balanced model)
 [ai.unitysvc]
-model = "balanced"
+# model = "fast"   # instead, a UnitySVC tier: fast, balanced or premium
 
 # alerts in your UnitySVC inbox, and wherever your notification preferences send them
 [notification.unitysvc]

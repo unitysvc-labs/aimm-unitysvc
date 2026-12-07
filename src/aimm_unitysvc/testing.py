@@ -1,7 +1,7 @@
 """A fake UnitySVC gateway, for testing aimm-unitysvc and the deployments that use it.
 
 ``FakeGateway`` is a small HTTP server on 127.0.0.1 that answers what the UnitySVC providers
-send: the ``llm`` platform service (``/p/llm/chat/completions``) and notification services
+send: AI requests (``/ai`` or ``/p/llm``) and notification services
 (``/notify``, or any other service path). It records every request, with the key it carried,
 so that a test can tell whose account each request was made for::
 
@@ -23,7 +23,8 @@ from typing import Any, Callable, Dict, List
 
 __all__ = ["FakeGateway", "GatewayRequest"]
 
-LLM_PATH = "/p/llm/chat/completions"
+# the user's own AI, and the llm platform service
+AI_PATHS = ("/ai/chat/completions", "/p/llm/chat/completions")
 
 
 @dataclass
@@ -108,7 +109,7 @@ class FakeGateway:
             self.requests.append(request)
         if not request.api_key or request.api_key in self.refused:
             return 401, {"error": "Invalid API key"}
-        if request.path == LLM_PATH:
+        if request.path in AI_PATHS:
             messages = request.body.get("messages") or [{}]
             content = messages[-1].get("content", "")
             if isinstance(content, list):
@@ -127,7 +128,7 @@ class FakeGateway:
         return [
             r
             for r in list(self.requests)
-            if r.path == LLM_PATH and (api_key is None or r.api_key == api_key)
+            if r.path in AI_PATHS and (api_key is None or r.api_key == api_key)
         ]
 
     def notifications(
@@ -137,7 +138,7 @@ class FakeGateway:
         return [
             r.body
             for r in list(self.requests)
-            if r.path != LLM_PATH
+            if r.path not in AI_PATHS
             and (api_key is None or r.api_key == api_key)
             and (service is None or r.path.strip("/") == service)
         ]

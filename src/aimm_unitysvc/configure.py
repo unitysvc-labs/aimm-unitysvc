@@ -14,11 +14,11 @@ environment variable ``key_env`` names (for a ``[unitysvc]`` api_key such as
 
 import os
 from typing import Any, Dict, List, Mapping, Tuple
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit
 
 import requests  # type: ignore
 
-from .ai import LLM_PATH
+from .ai import AI_PATH, LLM_PATH
 from .gateway import (
     API_KEY_ENV,
     API_KEY_PREFIX,
@@ -80,11 +80,16 @@ def optional_key(section: Mapping[str, Any], key_env: str = "") -> str | None:
 
 
 def llm_url(section: Mapping[str, Any]) -> str:
-    """The llm service of an ``[ai.*]`` section: its base_url, else the gateway's."""
+    """The llm service of an ``[ai.*]`` section: of its base_url, else of the gateway."""
     base_url = section.get("base_url")
     if not (isinstance(base_url, str) and base_url.strip()):
-        base_url = f"{gateway_url()}{LLM_PATH}"
-    return base_url.strip().rstrip("/")
+        base_url = gateway_url()
+    base_url = base_url.strip().rstrip("/")
+    # /ai has no model list: the tiers are the llm service's
+    path = urlsplit(base_url).path
+    if path in ("", AI_PATH):
+        return base_url[: len(base_url) - len(path)] + LLM_PATH
+    return base_url
 
 
 def channel_gateway(section: Mapping[str, Any]) -> str:
@@ -341,11 +346,12 @@ def key_playbook(tool: str) -> str:
 
 
 AI_PLAYBOOK = (
-    "UnitySVC's AI is its llm service: model is a capability tier (balanced by default; fast, "
-    "premium, coding) and UnitySVC picks the model behind it and fails over, so no other "
-    "option is needed. unitysvc.list_models lists the tiers and models; a model name pins "
-    "one. For use_images, choose a model that takes images (the list says).\n\n"
-    + key_playbook("check_key")
+    "A UnitySVC section needs no option: without model it uses the AI chosen on the user's "
+    "UnitySVC profile, which is the platform's balanced tier unless they picked another "
+    "service there, such as an OpenAI or Anthropic model with their own key (stored under "
+    "Developer > Secrets). Set model only to override that with a tier of UnitySVC's llm "
+    "service (fast, balanced, premium, coding); unitysvc.list_models lists the tiers and "
+    "models. For use_images, the chosen model must take images.\n\n" + key_playbook("check_key")
 )
 
 NOTIFICATION_PLAYBOOK = (

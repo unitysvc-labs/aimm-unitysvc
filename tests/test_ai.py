@@ -97,11 +97,26 @@ def test_api_key_is_required() -> None:
     assert ai_section("unitysvc", {"enabled": False}).api_key is None
 
 
-def test_defaults_use_the_balanced_llm_platform_service() -> None:
+def test_without_a_model_the_users_own_ai_answers() -> None:
     ai = backend()
+    # /ai replaces the model with the one the user chose; balanced is sent as the fallback
     assert ai.model == "balanced"
+    assert ai.url == "https://api.svcpass.com/ai/chat/completions"
+
+
+def test_a_model_is_a_tier_of_the_llm_platform_service() -> None:
+    ai = backend(model="fast")
+    assert ai.model == "fast"
     assert ai.url == "https://api.svcpass.com/p/llm/chat/completions"
-    assert backend(model="fast").model == "fast"
+
+
+def test_a_gateway_without_a_path_gets_one() -> None:
+    gateway = "https://api.staging.example/"
+    assert backend(base_url=gateway).url == "https://api.staging.example/ai/chat/completions"
+    assert (
+        backend(base_url=gateway, model="premium").url
+        == "https://api.staging.example/p/llm/chat/completions"
+    )
 
 
 def test_base_url_can_be_overridden(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -110,7 +125,7 @@ def test_base_url_can_be_overridden(monkeypatch: pytest.MonkeyPatch) -> None:
         == "https://api.staging.example/p/llm/chat/completions"
     )
     monkeypatch.setenv("UNITYSVC_API_BASE_URL", "https://api.staging.svcpass.com/")
-    assert backend().url == "https://api.staging.svcpass.com/p/llm/chat/completions"
+    assert backend().url == "https://api.staging.svcpass.com/ai/chat/completions"
 
 
 def test_hooks() -> None:
@@ -128,7 +143,7 @@ def test_a_request(sessions: List[FakeSession]) -> None:
     assert ai.complete("system", "prompt", timeout=30) == "Rating 4: Good match."
     (session,) = sessions
     (post,) = session.posts
-    assert post["url"] == "https://api.svcpass.com/p/llm/chat/completions"
+    assert post["url"] == "https://api.svcpass.com/ai/chat/completions"
     assert post["headers"]["Authorization"] == f"Bearer {KEY}"
     assert post["json"] == {
         "model": "balanced",
