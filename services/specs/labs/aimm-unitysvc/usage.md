@@ -36,7 +36,7 @@ $15 a month for a long-running computing instance, billed by the minute, so you 
 
 ## How often it searches
 
-The same search is sent to eBay at most every 10 minutes and to Facebook at most every 30 minutes, whatever `search_interval` or `start_at` say and also when you ask to search now. In between, aimm uses the results of the last search.
+Scheduled searches are at least 10 minutes apart on eBay and 30 minutes apart on Facebook: a shorter `search_interval`, or `start_at` times closer together, are refused. You can search now at any time, for example to try other search phrases.
 
 ## Facebook
 
