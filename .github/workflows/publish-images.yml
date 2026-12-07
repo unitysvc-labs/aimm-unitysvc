@@ -1,4 +1,4 @@
-name: docker
+name: Publish aimm-unitysvc image to GHCR
 
 # Build ghcr.io/unitysvc-labs/aimm-unitysvc (docker-compose/README.md). Images are published
 # for releases only (a tag vX.Y.Z, which also moves `latest`); a manual run publishes
