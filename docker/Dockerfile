@@ -2,8 +2,9 @@
 # the UnitySVC AI and notifications (this repository), eBay, Facebook Marketplace, and the
 # browser (Chromium on a virtual display, shown in the web UI's Browser page).
 #
-# Build with docker/build.sh, which fetches the other packages (docker/sources.txt) and passes
-# them as the build context `sources`. This repository is the main context.
+# The aimm packages are those released on PyPI (docker/requirements.txt). Build with
+# docker/build.sh, which fetches the ones not released yet (docker/sources.txt) and passes them
+# as the build context `sources`. This repository is the main context.
 #
 # Everything runs as the unprivileged `aimm` user, who owns aimm's installation (so the web UI
 # can install more plugins) and the data folder, /data. See entrypoint.sh.
@@ -67,11 +68,17 @@ RUN groupadd -g 1000 aimm \
 # all) even if a later step deleted it.
 # The `aimm` user installs them, and so owns the installation the web UI adds plugins to.
 USER aimm
+# Install each source fetched from GitHub, and from PyPI every requirement that has none.
 # pyjwt: the web UI behind Authentik or Cloudflare Access
 RUN --mount=type=bind,from=sources,target=/tmp/src,rw \
     --mount=type=bind,target=/tmp/unitysvc,rw \
-    python -m venv /opt/aimm \
-    && /opt/aimm/bin/pip install /tmp/src/*/ /tmp/unitysvc "pyjwt[crypto]>=2.8" \
+    set -- /tmp/unitysvc "pyjwt[crypto]>=2.8" \
+    && for source in /tmp/src/*/; do [ -d "$source" ] && set -- "$@" "$source"; done \
+    && for requirement in $(grep -v '^#' /tmp/unitysvc/docker/requirements.txt); do \
+        [ -d "/tmp/src/${requirement%%==*}" ] || set -- "$@" "$requirement"; \
+    done \
+    && python -m venv /opt/aimm \
+    && /opt/aimm/bin/pip install "$@" \
     && /opt/aimm/bin/aimm --version \
     && /opt/aimm/bin/playwright install chromium
 

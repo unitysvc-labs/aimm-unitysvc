@@ -1,10 +1,10 @@
 #!/bin/sh
-# Build the image: fetch each package at the commit sources.txt pins, then docker build.
+# Build the image: fetch the packages sources.txt pins (those not on PyPI), then docker build.
 #
 #   docker/build.sh [docker buildx build options]      e.g. docker/build.sh --load -t aimm
 #   docker/build.sh --fetch DIR                       only put the sources in DIR (CI)
 #
-# While the repositories are private, the token for each is AIMM_SOURCES_TOKEN (unitysvc-labs) or
+# A private repository needs a token: AIMM_SOURCES_TOKEN (unitysvc-labs) or
 # FACEBOOK_SOURCE_TOKEN (BoPeng); without them, the one `gh` has for the owner, else its
 # active account's. WITH_FACEBOOK=0 leaves aimm-facebook out.
 set -eu
