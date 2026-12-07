@@ -15,7 +15,7 @@
     }
   },
   "list_price": {
-    "description": "$15 / month | $13 platform compute plus $2 for eBay search, billed by the minute while the instance runs",
+    "description": "$15 / month | For the software and its deployment, billed by the minute while the instance runs",
     "prices": [
       {
         "type": "base_cost"
