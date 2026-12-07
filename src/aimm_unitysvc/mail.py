@@ -3,7 +3,7 @@
 The service is reached on UnitySVC's SMTP gateway: the SMTP username names it (``email``)
 and the password is the API key. It delivers to the account's own verified address (and to
 the copy chosen in the account's preferences), whatever the message says, so the section needs
-no server, password or recipient. The messages and the digest are aimm-email's.
+no server, password or recipient. The messages and the digest are those of aimm's smtp email.
 """
 
 from __future__ import annotations
@@ -12,8 +12,8 @@ from dataclasses import dataclass, field, fields
 from typing import Any, ClassVar, Dict, List, Mapping, Type
 from urllib.parse import urlparse
 
+from aimm_core.mail import EmailNotificationConfig
 from aimm_core.notification import CHANNEL, notification_field
-from aimm_email import EmailNotificationConfig
 
 from .gateway import (
     API_KEY_ENV,
@@ -42,7 +42,7 @@ def smtp_server(gateway: str) -> str:
 class UnitySVCEmailConfig(SharedSection, EmailNotificationConfig):
     """Email to the account's own address, with the UnitySVC API key.
 
-    The SMTP options are aimm-email's, without a role (so that a section of its own SMTP
+    The SMTP options are aimm's smtp's, without a role (so that a section of its own SMTP
     server is not taken for a UnitySVC one), and all have UnitySVC's values.
     """
 
