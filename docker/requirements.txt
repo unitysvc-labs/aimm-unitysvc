@@ -6,6 +6,6 @@ aimm-webui==0.1.0
 aimm-configure==0.1.0
 aimm-mcp==0.1.0
 aimm-browser==0.1.0
-aimm-ebay==0.1.0
+aimm-ebay==0.1.1
 # left out with --build-arg WITH_FACEBOOK=0
-aimm-facebook==0.1.0
+aimm-facebook==0.1.1
