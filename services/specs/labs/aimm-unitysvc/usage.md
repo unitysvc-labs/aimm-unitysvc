@@ -4,11 +4,11 @@ Each enrollment runs a private [AI Marketplace Monitor](https://github.com/unity
 
 ## Set up
 
-1. Create a customer API key under **Developer > API Keys**. Enroll in **base** and give it as **UnitySVC API key**. To search eBay, also give the **App ID** and **Cert ID** of your own production keyset from developer.ebay.com; otherwise leave them as `none`. Keep or replace the generated **web UI password** and save it. Approve access to the `aimm-unitysvc` folder of your home.
+1. Create a customer API key under **Developer > API Keys**. Enroll in **base** and give it as **UnitySVC API key**. To search eBay, also give the **App ID** and **Cert ID** of your own production keyset from developer.ebay.com; otherwise leave them as `none`. For Facebook Marketplace you may also give your **Facebook username** and **password** to help with its login; they are not your sign-in to aimm. Keep or replace the generated **web UI password** and save it. Approve access to the `aimm-unitysvc` folder of your home.
 2. Wait for the instance to be ready, open its address and sign in.
 3. Add a marketplace to the configuration, in the web UI or its configure chat:
    - **eBay:** `[marketplace.ebay]` is already there if you gave your keys at enrollment. If you add them later, change the enrollment's parameters, which restarts the instance, then uncomment the section.
-   - **Facebook Marketplace:** uncomment `[marketplace.facebook]`, set `search_city` (the code after `/marketplace/` in a Marketplace URL), and add `username` and `password`. When Facebook asks for a CAPTCHA or a code, finish it on the web UI's Browser page.
+   - **Facebook Marketplace:** uncomment `[marketplace.facebook]`, set `search_city` (the code after `/marketplace/` in a Marketplace URL). If you did not give your Facebook username and password at enrollment, add `username` and `password`. When Facebook asks for a CAPTCHA or a code, finish it on the web UI's Browser page.
 4. Add an item:
 
 ```toml

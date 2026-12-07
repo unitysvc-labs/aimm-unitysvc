@@ -63,6 +63,8 @@
           "AIMM_WEBUI_USERNAME": "{{ params.WEBUI_USERNAME }}",
           "EBAY_APP_ID": "{{ params.EBAY_APP_ID }}",
           "EBAY_CERT_ID": "{{ params.EBAY_CERT_ID }}",
+          "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
+          "FACEBOOK_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "TZ": "{{ params.TIMEZONE }}",
           "UNITYSVC_API_KEY": "{{ params.UNITYSVC_API_KEY }}"
         }
@@ -85,6 +87,24 @@
               "format": "password",
               "minLength": 4,
               "title": "eBay Cert ID",
+              "type": "string",
+              "writeOnly": true
+            },
+            "FACEBOOK_PASSWORD": {
+              "default": "none",
+              "description": "Optional, to help aimm log in to Facebook: the password of your Facebook account. It is not your sign-in to aimm. Leave it as none to skip.",
+              "format": "password",
+              "minLength": 4,
+              "title": "Facebook password (optional)",
+              "type": "string",
+              "writeOnly": true
+            },
+            "FACEBOOK_USERNAME": {
+              "default": "none",
+              "description": "Optional, to help aimm log in to Facebook: the email or phone number of your Facebook account. It is not your sign-in to aimm. Leave it as none to skip.",
+              "format": "password",
+              "minLength": 4,
+              "title": "Facebook username (optional)",
               "type": "string",
               "writeOnly": true
             },
@@ -133,6 +153,8 @@
         "testing_defaults": {
           "EBAY_APP_ID": "${ customer_secrets.EBAY_APP_ID }",
           "EBAY_CERT_ID": "${ customer_secrets.EBAY_CERT_ID }",
+          "FACEBOOK_PASSWORD": "none",
+          "FACEBOOK_USERNAME": "none",
           "TIMEZONE": "America/Chicago",
           "UNITYSVC_API_KEY": "svcpass_ops_test_placeholder_not_a_real_key",
           "WEBUI_PASSWORD": "unitysvc-ops-test-password-0001",
