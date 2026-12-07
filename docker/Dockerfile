@@ -92,7 +92,9 @@ COPY docker/supervisord.conf /etc/aimm/supervisord.conf
 COPY docker/seed_config.py /usr/local/lib/aimm/seed_config.py
 COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/aimm-entrypoint
 COPY --chmod=755 docker/aimm-start.sh /usr/local/bin/aimm-start
-COPY --chmod=755 docker/aimm-wrapper.sh /usr/local/bin/aimm
+# `aimm` on the command line: found before the installation's own (see aimm-wrapper.sh)
+COPY --chmod=755 docker/aimm-wrapper.sh /opt/aimm-wrapper/aimm
+ENV PATH=/opt/aimm-wrapper:$PATH
 
 EXPOSE 8467
 

@@ -19,7 +19,7 @@ services:
       # this computer only; AIMM_BIND=0.0.0.0 serves the network too
       - "${AIMM_BIND:-127.0.0.1}:${AIMM_PORT:-8467}:8467"
     volumes:
-      # config.toml, the SQLite store, the logs and the web UI's password
+      # config.toml, aimm.toml, the SQLite store, the logs and the web UI's password
       - ./data:/data
     # Chromium needs more than Docker's default 64 MB
     shm_size: 1gb

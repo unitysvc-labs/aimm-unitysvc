@@ -33,10 +33,17 @@ Add what to look for in the web UI, or with the configure chat:
 docker compose exec aimm aimm configure
 ```
 
-On the first start the container writes `data/config.toml` with UnitySVC as the AI and the
-notification channel, eBay if its keys are set, and Facebook if its username, password and
-search city are set; otherwise their sections are there, commented out. The file is yours after that: it is never
-rewritten.
+The configuration is two files in `data/`:
+
+- `config.toml`: UnitySVC as the AI, the notification channel and the email, eBay if its keys are
+  set, and Facebook if its username, password and search city are set. The container writes it at
+  every start, and it is read-only.
+- `aimm.toml`: your settings, laid over it. The web UI and the configure chat edit this one, and
+  `aimm` commands in the container use it. To change a section of `config.toml`, repeat its header
+  here with the new option, such as `enabled = false`.
+
+An instance of an earlier image has its `config.toml` moved to `aimm.toml` at the first start;
+what it did not have, such as email, stays off there.
 
 MCP clients (Claude Code, Codex) connect at `http://localhost:8467/mcp` with the token in
 `data/mcp-token`.
