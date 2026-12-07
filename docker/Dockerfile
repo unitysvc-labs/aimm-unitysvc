@@ -74,7 +74,7 @@ ARG WITH_FACEBOOK=1
 RUN --mount=type=bind,from=sources,target=/tmp/src,rw \
     --mount=type=bind,target=/tmp/unitysvc,rw \
     set -- /tmp/unitysvc "pyjwt[crypto]>=2.8" \
-    && for source in /tmp/src/*/; do [ -d "$source" ] && set -- "$@" "$source"; done \
+    && for source in /tmp/src/*/; do if [ -d "$source" ]; then set -- "$@" "$source"; fi; done \
     && for requirement in $(grep -v '^#' /tmp/unitysvc/docker/requirements.txt); do \
         name=${requirement%%==*}; \
         [ "$name:$WITH_FACEBOOK" = aimm-facebook:0 ] || [ -d "/tmp/src/$name" ] || set -- "$@" "$requirement"; \
