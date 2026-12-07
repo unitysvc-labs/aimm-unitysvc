@@ -1,0 +1,28 @@
+{
+  "display_name": "AI Marketplace Monitor",
+  "documents": {
+    "Connectivity test": {
+      "$doc_preset": "container_connectivity"
+    },
+    "How to use this service": {
+      "category": "getting_started",
+      "file_path": "usage.md",
+      "is_public": true,
+      "mime_type": "markdown"
+    },
+    "Using container services": {
+      "$doc_preset": "container_description"
+    }
+  },
+  "list_price": {
+    "type": "base_cost"
+  },
+  "name": "unitysvc-labs/aimm-unitysvc",
+  "service_options": {
+    "enrollment": {
+      "limit_per_customer": 1
+    }
+  },
+  "status": "ready",
+  "time_created": "2026-12-06T00:00:00Z"
+}

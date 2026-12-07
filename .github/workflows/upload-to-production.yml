@@ -1,0 +1,27 @@
+name: Upload Data to Production
+
+# Thin caller: the logic is in unitysvc-labs/.github, shared with the other seller repositories.
+# Manual only: an upload also makes the service public, and the image the recipe names has to
+# be published and public first (docker-compose/README.md).
+
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Send every service, ignoring the saved upload state.
+        type: boolean
+        default: false
+
+concurrency:
+  group: upload-production
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    uses: unitysvc-labs/.github/.github/workflows/seller-upload-production.yml@main
+    with:
+      full: ${{ inputs.full }}
+    secrets: inherit
+    permissions:
+      contents: write
+      actions: read

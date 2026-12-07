@@ -1,0 +1,133 @@
+{
+  "capabilities": [
+    "marketplace-monitoring | Searches marketplaces on a schedule for the items you describe, has an AI rate each new listing against your description, and notifies you of the good ones."
+  ],
+  "currency": "USD",
+  "description": "UnitySVC runs AI Marketplace Monitor (aimm) in a separate container for each enrollment, with its own HTTPS address. You describe what you are looking for; aimm searches on a schedule, an AI rates each new listing against your description, and you are notified of the good matches. The rating uses UnitySVC's AI and the alerts go to your UnitySVC notifications, with the UnitySVC API key you give when you enroll.\n\nEnroll in the base channel, give your UnitySVC API key, keep or replace the generated web UI password, open the instance address and add what to look for in the web UI or its configure chat. eBay needs your own eBay developer keys; Facebook Marketplace needs your own Facebook account, and Facebook's terms govern what you do with it. Your searches, settings and history are kept in the aimm-unitysvc folder of your home. See How to use this service for setup and limitations.\n\nYou pay the platform's compute cost while the instance runs, including idle time, and for the AI requests and notifications it makes. Labs adds no markup to the instance and receives no seller payout.",
+  "details": {
+    "features": [
+      "AI ratings of every new listing against your own description",
+      "Alerts and a daily digest through UnitySVC notifications",
+      "eBay (your developer keys) and Facebook Marketplace (your account)",
+      "Web UI, configure chat, MCP server and a view of the browser for logins and CAPTCHAs"
+    ],
+    "links": {
+      "homepage": "https://github.com/unitysvc-labs/aimm-unitysvc",
+      "source_code": "https://github.com/unitysvc-labs/aimm-unitysvc"
+    },
+    "protocols": [
+      "http"
+    ]
+  },
+  "instance_spec": "compose.yaml",
+  "name": "aimm-unitysvc",
+  "payout_price": {
+    "description": "At cost: UnitySVC Labs receives no seller payout",
+    "price": "0",
+    "type": "constant"
+  },
+  "service_type": "container",
+  "status": "ready",
+  "summary": "Your own AI marketplace monitor: describe what you want, let AI rate new eBay and Facebook Marketplace listings, and get notified of good deals through UnitySVC.",
+  "time_created": "2026-12-06T00:00:00Z",
+  "upstream_access_config": {
+    "base": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps your searches, settings, history and logins in the aimm-unitysvc folder of your home, so they are still there after a stop, a restart or a new enrollment.",
+          "object": "service:home",
+          "options": "path=aimm-unitysvc/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "One private aimm instance with its web UI. Settings, history and logins are kept in the aimm-unitysvc folder of your home.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8467,
+          "service": "aimm"
+        }
+      ],
+      "environment": {
+        "aimm": {
+          "AIMM_WEBUI_PASSWORD": "{{ params.WEBUI_PASSWORD }}",
+          "AIMM_WEBUI_USERNAME": "{{ params.WEBUI_USERNAME }}",
+          "TZ": "{{ params.TIMEZONE }}",
+          "UNITYSVC_API_KEY": "{{ params.UNITYSVC_API_KEY }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "TIMEZONE": {
+              "default": "America/Chicago",
+              "description": "For the daily digest, for example Europe/London.",
+              "minLength": 1,
+              "title": "Time zone",
+              "type": "string"
+            },
+            "UNITYSVC_API_KEY": {
+              "description": "A customer API key of your account, for the AI ratings and the notifications, which are billed to you. Create one under Developer > API Keys, limited to the llm and notify services if you want it to do no more.",
+              "format": "password",
+              "minLength": 20,
+              "title": "UnitySVC API key",
+              "type": "string",
+              "writeOnly": true
+            },
+            "WEBUI_PASSWORD": {
+              "default": "{{ token_urlsafe(18) }}",
+              "description": "Generated for this enrollment; keep it or enter your own (at least 12 characters). Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Web UI password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "WEBUI_USERNAME": {
+              "default": "admin",
+              "description": "The name you sign in to the web UI with.",
+              "minLength": 1,
+              "title": "Web UI username",
+              "type": "string"
+            }
+          },
+          "required": [
+            "WEBUI_PASSWORD",
+            "WEBUI_USERNAME",
+            "TIMEZONE",
+            "UNITYSVC_API_KEY"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "TIMEZONE": "America/Chicago",
+          "UNITYSVC_API_KEY": "svcpass_ops_test_placeholder_not_a_real_key",
+          "WEBUI_PASSWORD": "unitysvc-ops-test-password-0001",
+          "WEBUI_USERNAME": "admin"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/aimm-unitysvc",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
+    }
+  }
+}

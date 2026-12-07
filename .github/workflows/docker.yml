@@ -22,10 +22,6 @@ jobs:
           AIMM_SOURCES_TOKEN: ${{ secrets.AIMM_SOURCES_TOKEN }}
           FACEBOOK_SOURCE_TOKEN: ${{ secrets.FACEBOOK_SOURCE_TOKEN }}
         run: |
-          if [ -z "$AIMM_SOURCES_TOKEN" ] || [ -z "$FACEBOOK_SOURCE_TOKEN" ]; then
-            echo "::error::Set the secrets AIMM_SOURCES_TOKEN and FACEBOOK_SOURCE_TOKEN (docker-compose/README.md)."
-            exit 1
-          fi
           docker/build.sh --fetch "$RUNNER_TEMP/sources"
 
       - uses: docker/setup-qemu-action@v4

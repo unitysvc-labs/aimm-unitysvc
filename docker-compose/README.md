@@ -5,8 +5,7 @@ its web UI, configure chat and MCP server, the UnitySVC AI and notifications of 
 repository, eBay, Facebook Marketplace, and the browser Facebook needs (Chromium on a virtual
 display, shown on the web UI's Browser page for a login or a CAPTCHA).
 
-The image is private. aimm-facebook is a personal project for personal use only: do not make
-this image public, or give it to others, while Facebook is in it.
+The Facebook plugin logs in with your own account: Facebook's terms govern what you do with it.
 
 - `docker-compose.yml`: aimm, its web UI on port 8467, and its data in `./data`. Use it as is.
 - `.env.example`: copy it to `.env` and fill in your keys and settings.
@@ -15,7 +14,7 @@ this image public, or give it to others, while Facebook is in it.
 
 ## Run
 
-Sign in to the registry once, with a token that has `read:packages`:
+While the package is private, sign in to the registry once, with a token that has `read:packages`:
 
 ```bash
 docker login ghcr.io -u YOUR_GITHUB_USER
@@ -70,10 +69,23 @@ package; change a commit there to update the image. `WITH_FACEBOOK=0` builds wit
 ## Publish
 
 The `docker` workflow builds and pushes the image (amd64 and arm64) for a `vX.Y.Z` tag, which
-also moves `latest`. The other repositories are private, so it needs two repository secrets,
-each a fine-grained token with read access to **Contents**:
+also moves `latest`. While the other repositories are private, it needs two repository
+secrets, each a fine-grained token with read access to **Contents**:
 
 | Secret | Repositories |
 | --- | --- |
 | `AIMM_SOURCES_TOKEN` | unitysvc-labs: ai-marketplace-monitor, aimm-webui, aimm-configure, aimm-mcp, aimm-browser, aimm-ebay |
 | `FACEBOOK_SOURCE_TOKEN` | BoPeng/aimm-facebook |
+
+## The UnitySVC marketplace
+
+`services/specs/unitysvc-labs/aimm-unitysvc/` is the recipe that runs this image as a UnitySVC
+container service, in the format of
+[open-source-catalog](https://github.com/unitysvc-labs/open-source-catalog). To publish it:
+
+1. Publish the image the recipe names (`compose.yaml`) and make the package **public**: the
+   cluster cannot pull a private one.
+2. Set the repository secrets `UNITYSVC_SELLER_PRODUCTION_API_KEY` (a unitysvc-labs seller key)
+   and `UNITYSVC_SELLER_PRODUCTION_API_URL`, and for staging the `..._STAGING_...` pair.
+3. Run **Actions > Upload Data to Production** (or Staging). The upload also makes the service
+   public in the marketplace.

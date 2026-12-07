@@ -63,20 +63,21 @@ RUN groupadd -g 1000 aimm \
     && mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
 
 # the packages in one pip run, so that each other's requirements are met by these sources.
+# The sources are mounted, never copied: a copy would stay in its layer (tests, documents and
+# all) even if a later step deleted it.
 # The `aimm` user installs them, and so owns the installation the web UI adds plugins to.
-COPY --from=sources --chown=aimm:aimm / /tmp/src/
-COPY --chown=aimm:aimm pyproject.toml README.md LICENSE /tmp/src/aimm-unitysvc/
-COPY --chown=aimm:aimm src/ /tmp/src/aimm-unitysvc/src/
 USER aimm
 # pyjwt: the web UI behind Authentik or Cloudflare Access
-RUN python -m venv /opt/aimm \
-    && /opt/aimm/bin/pip install /tmp/src/*/ "pyjwt[crypto]>=2.8" \
+RUN --mount=type=bind,from=sources,target=/tmp/src,rw \
+    --mount=type=bind,target=/tmp/unitysvc,rw \
+    python -m venv /opt/aimm \
+    && /opt/aimm/bin/pip install /tmp/src/*/ /tmp/unitysvc "pyjwt[crypto]>=2.8" \
     && /opt/aimm/bin/aimm --version \
     && /opt/aimm/bin/playwright install chromium
 
 USER root
 RUN /opt/aimm/bin/playwright install-deps chromium \
-    && rm -rf /var/lib/apt/lists/* /tmp/src
+    && rm -rf /var/lib/apt/lists/*
 
 COPY docker/supervisord.conf /etc/aimm/supervisord.conf
 COPY docker/seed_config.py /usr/local/lib/aimm/seed_config.py

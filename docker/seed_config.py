@@ -49,7 +49,12 @@ def starter_config(environ: Mapping[str, str], facebook: bool) -> str:
     if environ.get("EBAY_APP_ID") and environ.get("EBAY_CERT_ID"):
         parts.append(EBAY)
     else:
-        parts.append(commented(EBAY, "eBay: set EBAY_APP_ID and EBAY_CERT_ID, then uncomment"))
+        parts.append(
+            commented(
+                EBAY,
+                "eBay: uncomment, with EBAY_APP_ID and EBAY_CERT_ID set or your keys written here",
+            )
+        )
     if facebook:
         city = environ.get("FACEBOOK_SEARCH_CITY", "")
         # a TOML basic string is written as a JSON string is
@@ -57,8 +62,8 @@ def starter_config(environ: Mapping[str, str], facebook: bool) -> str:
         # aimm rejects the whole config if the section has no login
         ready = city and environ.get("FACEBOOK_USERNAME") and environ.get("FACEBOOK_PASSWORD")
         why = (
-            "Facebook Marketplace: set FACEBOOK_USERNAME and FACEBOOK_PASSWORD, and search_city\n"
-            "# (the code after /marketplace/ in its URL), then uncomment"
+            "Facebook Marketplace: uncomment, set search_city (the code after /marketplace/ in\n"
+            "# its URL), and set FACEBOOK_USERNAME and FACEBOOK_PASSWORD or add username and password"
         )
         parts.append(section if ready else commented(section, why))
     parts.append(ITEM)
