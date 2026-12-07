@@ -55,13 +55,13 @@ sections as you like.
 
 ```toml
 [ai.unitysvc]
-# model = "fast"          # unset: your profile's AI (/ai); else a tier: fast, balanced, premium
+# model = "balanced"      # unset: your profile's AI (/ai); else a tier; balanced reads photos
 # api_key = "${UNITYSVC_API_KEY}"
 
 # another tier, for the items that name it in their `ai` option
 [ai.cheap]
 provider = "unitysvc"
-model = "fast"
+model = "fast"            # text only: it does not look at photos
 ```
 
 Every option of aimm's AI sections works here too: `rate_limit`, `max_retries`, `timeout`,

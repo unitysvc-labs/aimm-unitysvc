@@ -350,8 +350,9 @@ AI_PLAYBOOK = (
     "UnitySVC profile, which is the platform's balanced tier unless they picked another "
     "service there, such as an OpenAI or Anthropic model with their own key (stored under "
     "Developer > Secrets). Set model only to override that with a tier of UnitySVC's llm "
-    "service (fast, balanced, premium, coding); unitysvc.list_models lists the tiers and "
-    "models. For use_images, the chosen model must take images.\n\n" + key_playbook("check_key")
+    "service (balanced, fast, premium, coding); unitysvc.list_models lists the tiers and "
+    "models and which take images. For use_images, the chosen model must take images: of "
+    "the tiers only balanced does.\n\n" + key_playbook("check_key")
 )
 
 NOTIFICATION_PLAYBOOK = (

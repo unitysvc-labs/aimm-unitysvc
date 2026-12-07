@@ -80,7 +80,8 @@ class UnitySVCBackend(SharedSection, AIBackend):
             "model": (
                 "Leave unset to use the AI chosen on the UnitySVC profile (the platform's "
                 "balanced tier by default, or the user's own provider key). Else a UnitySVC "
-                "capability tier such as fast, balanced or premium: UnitySVC picks the model."
+                "capability tier: UnitySVC picks the model. Of the tiers, balanced reads photos; "
+                "fast and premium are text only."
             ),
             "api_key": f"The UnitySVC API key; by default the environment variable {API_KEY_ENV}.",
         }

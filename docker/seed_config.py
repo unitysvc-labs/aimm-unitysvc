@@ -15,7 +15,7 @@ HEADER = """\
 # AI ratings and digests, by UnitySVC (UNITYSVC_API_KEY): the AI chosen on your UnitySVC
 # profile (by default the platform's balanced model)
 [ai.unitysvc]
-# model = "fast"   # instead, a UnitySVC tier: fast, balanced or premium
+# model = "balanced"   # instead, a UnitySVC tier; balanced is the one that reads photos
 
 # alerts in your UnitySVC inbox, and wherever your notification preferences send them
 [notification.unitysvc]
