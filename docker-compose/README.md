@@ -73,9 +73,7 @@ it is on PyPI. `WITH_FACEBOOK=0` builds without Facebook.
 ## Publish
 
 The `docker` workflow builds and pushes the image (amd64 and arm64) for a `vX.Y.Z` tag, which
-also moves `latest`. `aimm-ebay` is in a private repository and not on PyPI, so while it is, the
-workflow needs the repository secret `AIMM_SOURCES_TOKEN`: a fine-grained token with read access
-to the **Contents** of unitysvc-labs/aimm-ebay.
+also moves `latest`.
 
 ## The UnitySVC marketplace
 
