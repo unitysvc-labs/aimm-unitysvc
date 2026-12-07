@@ -2,7 +2,7 @@
 # repository, commit. None is on PyPI yet. The comment names the branch the commit is from.
 aimm            unitysvc-labs/ai-marketplace-monitor 16c43845dc9869a94dda7272c51ef60a9e504815 # plugin-commands
 aimm-webui      unitysvc-labs/aimm-webui             f5131dbde2e345b5fa6a49095764ff433c3da957 # main
-aimm-configure  unitysvc-labs/aimm-configure         90a22d31a44bca08799d395bed7b2a515a6447ef # main
+aimm-configure  unitysvc-labs/aimm-configure         7f8de31820a818f8f1ab2c5f82f4f2f728f6dddd # main
 aimm-mcp        unitysvc-labs/aimm-mcp               0b898fdec62864ee9e1ec45fbd210419f6940c26 # main
 aimm-browser    unitysvc-labs/aimm-browser           48f96c44e391ca9566a346d8f4a4dcdcfa920fda # main
 aimm-ebay       unitysvc-labs/aimm-ebay              6cf511a155037b51ff7573601ebcbde887a556b1 # main
