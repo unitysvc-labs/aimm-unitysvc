@@ -4,7 +4,7 @@
     "upstream_access_config.base: services.aimm.image: `image` 'ghcr.io/unitysvc-labs/aimm-unitysvc:0.1.0' is not pinned by digest: the platform runs it as written and reports the digest it pulled, and a moving tag can change at a restart. Write name:tag@sha256:<64 hex digits> to pin it (Compose runs the digest locally too)",
     "upstream_access_config.base: services.aimm.volumes[0]: volume 'data' at /data is persisted: its files are restored before the service starts and copied back while it runs and when it stops, so they outlive the instance. Nothing is deleted from storage; empty files, symlinks and files over 1 GiB are not stored; a crash can lose the last 30 seconds of writes"
   ],
-  "name": "unitysvc-labs/aimm-unitysvc",
+  "name": "labs/aimm-unitysvc",
   "service_id": "ff5916e0-f55f-4b74-a7e2-efc533f528f7",
   "status": "created",
   "time_created": "2026-12-07T07:14:17.944748Z"

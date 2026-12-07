@@ -3,7 +3,7 @@
     "marketplace-monitoring | Searches marketplaces on a schedule for the items you describe, has an AI rate each new listing against your description, and notifies you of the good ones."
   ],
   "currency": "USD",
-  "description": "UnitySVC runs AI Marketplace Monitor (aimm) in a separate container for each enrollment, with its own HTTPS address. You describe what you are looking for; aimm searches on a schedule, an AI rates each new listing against your description, and you are notified of the good matches. The rating uses UnitySVC's AI and the alerts go to your UnitySVC notifications, with the UnitySVC API key you give when you enroll.\n\nEnroll in the base channel, give your UnitySVC API key, keep or replace the generated web UI password, open the instance address and add what to look for in the web UI or its configure chat. eBay needs your own eBay developer keys, entered when you enroll; Facebook Marketplace needs your own Facebook account, and Facebook's terms govern what you do with it. Your searches, settings and history are kept in the aimm-unitysvc folder of your home. See How to use this service for setup and limitations.\n\nYou pay the platform's compute cost while the instance runs, including idle time, and for the AI requests and notifications it makes. Labs adds no markup to the instance and receives no seller payout.",
+  "description": "UnitySVC runs AI Marketplace Monitor (aimm) in a separate container for each enrollment, with its own HTTPS address. You describe what you are looking for; aimm searches on a schedule, an AI rates each new listing against your description, and you are notified of the good matches. The rating uses UnitySVC's AI and the alerts go to your UnitySVC notifications, with the UnitySVC API key you give when you enroll.\n\nEnroll in the base channel, give your UnitySVC API key, keep or replace the generated web UI password, open the instance address and add what to look for in the web UI or its configure chat. eBay needs your own eBay developer keys, entered when you enroll; Facebook Marketplace needs your own Facebook account, and Facebook's terms govern what you do with it. Your searches, settings and history are kept in the aimm-unitysvc folder of your home. See How to use this service for setup and limitations.\n\n$15 a month for a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching. The AI requests and notifications it makes are billed separately. Scheduled searches are at least 10 minutes apart on eBay and 30 minutes apart on Facebook.",
   "details": {
     "features": [
       "AI ratings of every new listing against your own description",
@@ -22,9 +22,9 @@
   "instance_spec": "compose.yaml",
   "name": "aimm-unitysvc",
   "payout_price": {
-    "description": "At cost: UnitySVC Labs receives no seller payout",
-    "price": "0",
-    "type": "constant"
+    "description": "100% of the price after the platform's compute cost",
+    "percentage": "100.00",
+    "type": "revenue_share"
   },
   "service_type": "buy_and_sell",
   "status": "ready",
@@ -57,6 +57,8 @@
       ],
       "environment": {
         "aimm": {
+          "AIMM_EBAY_MIN_SEARCH_INTERVAL": "10m",
+          "AIMM_FACEBOOK_MIN_SEARCH_INTERVAL": "30m",
           "AIMM_WEBUI_PASSWORD": "{{ params.WEBUI_PASSWORD }}",
           "AIMM_WEBUI_USERNAME": "{{ params.WEBUI_USERNAME }}",
           "EBAY_APP_ID": "{{ params.EBAY_APP_ID }}",

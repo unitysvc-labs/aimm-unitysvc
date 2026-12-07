@@ -15,9 +15,19 @@
     }
   },
   "list_price": {
-    "type": "base_cost"
+    "description": "$15 / month | For a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching",
+    "prices": [
+      {
+        "type": "base_cost"
+      },
+      {
+        "price": "2.00",
+        "type": "one_month"
+      }
+    ],
+    "type": "add"
   },
-  "name": "unitysvc-labs/aimm-unitysvc",
+  "name": "labs/aimm-unitysvc",
   "service_options": {
     "enrollment": {
       "limit_per_customer": 1
