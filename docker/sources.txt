@@ -1,6 +1,4 @@
 # Packages built from GitHub because they are not on PyPI: name, repository, commit. A line here
 # wins over the version in requirements.txt. aimm-facebook has no PyPI release at all.
-aimm-webui      BoPeng/aimm-webui                    10feef5129e0c5133c04d4e5548d5db1b424bc94 # main
-aimm-mcp        BoPeng/aimm-mcp                      b9108e14856107929a5ea5039c847f7b9fda1eb7 # main
 aimm-ebay       unitysvc-labs/aimm-ebay              9d368480285bdfe578a6e1568b95e722be05264d # aimm-core-rename
 aimm-facebook   BoPeng/aimm-facebook                 10b404401c8cd3f78d575e907ab0471b1ad2a909 # core-port
