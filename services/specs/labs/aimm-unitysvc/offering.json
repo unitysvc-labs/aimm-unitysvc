@@ -3,7 +3,7 @@
     "marketplace-monitoring | Searches marketplaces on a schedule for the items you describe, has an AI rate each new listing against your description, and notifies you of the good ones."
   ],
   "currency": "USD",
-  "description": "UnitySVC runs AI Marketplace Monitor (aimm) in a separate container for each enrollment, with its own HTTPS address. You describe what you are looking for; aimm searches on a schedule, an AI rates each new listing against your description, and you are notified of the good matches. The rating uses UnitySVC's AI and the alerts go to your UnitySVC notifications, with the UnitySVC API key you give when you enroll.\n\nEnroll in the base channel, give your UnitySVC API key, keep or replace the generated web UI password, open the instance address and add what to look for in the web UI or its configure chat. eBay needs your own eBay developer keys, entered when you enroll; Facebook Marketplace needs your own Facebook account, and Facebook's terms govern what you do with it. Your searches, settings and history are kept in the aimm-unitysvc folder of your home. See How to use this service for setup and limitations.\n\n$15 a month for a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching. The AI requests and notifications it makes are billed separately. Scheduled searches are at least 10 minutes apart on eBay and 30 minutes apart on Facebook.",
+  "description": "UnitySVC runs AI Marketplace Monitor (aimm) in a separate container for each enrollment, with its own HTTPS address. You describe what you are looking for; aimm searches on a schedule, an AI rates each new listing against your description, and you are notified of the good matches. The rating uses the AI you chose on your UnitySVC profile (the platform's balanced model by default, or your own provider key) and the alerts go to your UnitySVC notifications, with the UnitySVC API key you give when you enroll.\n\nEnroll in the base channel, give your UnitySVC API key, keep or replace the generated web UI password, open the instance address and add what to look for in the web UI or its configure chat. eBay needs your own eBay developer keys, entered when you enroll; Facebook Marketplace needs your own Facebook account, and Facebook's terms govern what you do with it. Your searches, settings and history are kept in the aimm-unitysvc folder of your home. See How to use this service for setup and limitations.\n\n$15 a month for a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching. The AI requests and notifications it makes are billed separately.\n\nThis app is intended for personal (non-commercial) use and allows a minimum of 30 minutes between scheduled searches.",
   "details": {
     "features": [
       "AI ratings of every new listing against your own description",
@@ -57,12 +57,14 @@
       ],
       "environment": {
         "aimm": {
-          "AIMM_EBAY_MIN_SEARCH_INTERVAL": "10m",
+          "AIMM_EBAY_MIN_SEARCH_INTERVAL": "30m",
           "AIMM_FACEBOOK_MIN_SEARCH_INTERVAL": "30m",
           "AIMM_WEBUI_PASSWORD": "{{ params.WEBUI_PASSWORD }}",
           "AIMM_WEBUI_USERNAME": "{{ params.WEBUI_USERNAME }}",
           "EBAY_APP_ID": "{{ params.EBAY_APP_ID }}",
           "EBAY_CERT_ID": "{{ params.EBAY_CERT_ID }}",
+          "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
+          "FACEBOOK_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "TZ": "{{ params.TIMEZONE }}",
           "UNITYSVC_API_KEY": "{{ params.UNITYSVC_API_KEY }}"
         }
@@ -88,6 +90,24 @@
               "type": "string",
               "writeOnly": true
             },
+            "FACEBOOK_PASSWORD": {
+              "default": "none",
+              "description": "Optional, to help aimm log in to Facebook: the password of your Facebook account. It is not your sign-in to aimm. Leave it as none to skip.",
+              "format": "password",
+              "minLength": 4,
+              "title": "Facebook password (optional)",
+              "type": "string",
+              "writeOnly": true
+            },
+            "FACEBOOK_USERNAME": {
+              "default": "none",
+              "description": "Optional, to help aimm log in to Facebook: the email or phone number of your Facebook account. It is not your sign-in to aimm. Leave it as none to skip.",
+              "format": "password",
+              "minLength": 4,
+              "title": "Facebook username (optional)",
+              "type": "string",
+              "writeOnly": true
+            },
             "TIMEZONE": {
               "default": "America/Chicago",
               "description": "For the daily digest, for example Europe/London.",
@@ -96,7 +116,7 @@
               "type": "string"
             },
             "UNITYSVC_API_KEY": {
-              "description": "A customer API key of your account, for the AI ratings and the notifications, which are billed to you. Create one under Developer > API Keys, limited to the llm and notify services if you want it to do no more.",
+              "description": "A customer API key of your account, for the AI ratings and the notifications, which are billed to you. Create one under Developer > API Keys, limited to ai, notify and the AI model you chose if you want it to do no more.",
               "format": "password",
               "minLength": 20,
               "title": "UnitySVC API key",
@@ -133,6 +153,8 @@
         "testing_defaults": {
           "EBAY_APP_ID": "${ customer_secrets.EBAY_APP_ID }",
           "EBAY_CERT_ID": "${ customer_secrets.EBAY_CERT_ID }",
+          "FACEBOOK_PASSWORD": "none",
+          "FACEBOOK_USERNAME": "none",
           "TIMEZONE": "America/Chicago",
           "UNITYSVC_API_KEY": "svcpass_ops_test_placeholder_not_a_real_key",
           "WEBUI_PASSWORD": "unitysvc-ops-test-password-0001",
