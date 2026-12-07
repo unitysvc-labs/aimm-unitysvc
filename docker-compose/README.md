@@ -72,7 +72,7 @@ it is on PyPI. `WITH_FACEBOOK=0` builds without Facebook.
 
 ## Publish
 
-The `docker` workflow builds and pushes the image (amd64 and arm64) for a `vX.Y.Z` tag, which
+The `publish-images` workflow builds and pushes the image (amd64 and arm64) for a `vX.Y.Z` tag, which
 also moves `latest`.
 
 ## The UnitySVC marketplace
