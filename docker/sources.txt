@@ -5,5 +5,5 @@ aimm-webui      unitysvc-labs/aimm-webui             f5131dbde2e345b5fa6a4909576
 aimm-configure  unitysvc-labs/aimm-configure         90a22d31a44bca08799d395bed7b2a515a6447ef # main
 aimm-mcp        unitysvc-labs/aimm-mcp               0b898fdec62864ee9e1ec45fbd210419f6940c26 # main
 aimm-browser    unitysvc-labs/aimm-browser           48f96c44e391ca9566a346d8f4a4dcdcfa920fda # main
-aimm-ebay       unitysvc-labs/aimm-ebay              51c59daaa9200535ea42948e6a6a07cfba86d5e3 # main
+aimm-ebay       unitysvc-labs/aimm-ebay              6cf511a155037b51ff7573601ebcbde887a556b1 # main
 aimm-facebook   BoPeng/aimm-facebook                 89511c2b3851c3c58f1614636b35093853f76995 # core-port
