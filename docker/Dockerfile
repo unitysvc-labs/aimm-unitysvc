@@ -70,12 +70,14 @@ RUN groupadd -g 1000 aimm \
 USER aimm
 # Install each source fetched from GitHub, and from PyPI every requirement that has none.
 # pyjwt: the web UI behind Authentik or Cloudflare Access
+ARG WITH_FACEBOOK=1
 RUN --mount=type=bind,from=sources,target=/tmp/src,rw \
     --mount=type=bind,target=/tmp/unitysvc,rw \
     set -- /tmp/unitysvc "pyjwt[crypto]>=2.8" \
     && for source in /tmp/src/*/; do [ -d "$source" ] && set -- "$@" "$source"; done \
     && for requirement in $(grep -v '^#' /tmp/unitysvc/docker/requirements.txt); do \
-        [ -d "/tmp/src/${requirement%%==*}" ] || set -- "$@" "$requirement"; \
+        name=${requirement%%==*}; \
+        [ "$name:$WITH_FACEBOOK" = aimm-facebook:0 ] || [ -d "/tmp/src/$name" ] || set -- "$@" "$requirement"; \
     done \
     && python -m venv /opt/aimm \
     && /opt/aimm/bin/pip install "$@" \

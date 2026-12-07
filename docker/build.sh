@@ -4,9 +4,8 @@
 #   docker/build.sh [docker buildx build options]      e.g. docker/build.sh --load -t aimm
 #   docker/build.sh --fetch DIR                       only put the sources in DIR (CI)
 #
-# A private repository needs a token: AIMM_SOURCES_TOKEN (unitysvc-labs) or
-# FACEBOOK_SOURCE_TOKEN (BoPeng); without them, the one `gh` has for the owner, else its
-# active account's. WITH_FACEBOOK=0 leaves aimm-facebook out.
+# A private repository needs a token: AIMM_SOURCES_TOKEN; without it, the one `gh` has for the
+# owner, else its active account's. WITH_FACEBOOK=0 leaves aimm-facebook out.
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -17,10 +16,7 @@ if [ "${1:-}" = --fetch ]; then sources=${2:?--fetch needs a folder}; fi
 mkdir -p "$sources"
 
 token_for() {  # token_for <owner>
-    case "$1" in
-        BoPeng) given=${FACEBOOK_SOURCE_TOKEN:-} ;;
-        *) given=${AIMM_SOURCES_TOKEN:-} ;;
-    esac
+    given=${AIMM_SOURCES_TOKEN:-}
     if [ -n "$given" ]; then
         echo "$given"
     else
@@ -49,9 +45,9 @@ fetch() {  # fetch <name> <repository> <commit>
 
 while read -r name repo commit _; do
     case "$name" in '' | '#'*) continue ;; esac
-    if [ "$name" = aimm-facebook ] && [ "${WITH_FACEBOOK:-1}" = 0 ]; then continue; fi
     fetch "$name" "$repo" "$commit" </dev/null
 done <"$here/sources.txt"
 
 if [ "${1:-}" = --fetch ]; then exit 0; fi
-docker buildx build -f "$here/Dockerfile" --build-context sources="$sources" "$@" "$here/.."
+docker buildx build -f "$here/Dockerfile" --build-context sources="$sources" \
+    --build-arg WITH_FACEBOOK="${WITH_FACEBOOK:-1}" "$@" "$here/.."

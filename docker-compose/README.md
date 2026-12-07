@@ -68,18 +68,14 @@ and set `AIMM_IMAGE=aimm-unitysvc` in `.env`.
 The image installs the aimm packages released on PyPI, at the versions in
 `docker/requirements.txt`; change a version there to update the image. A package that is not
 released yet is built from the commit `docker/sources.txt` pins, which wins: delete its line once
-it is on PyPI. `WITH_FACEBOOK=0` builds without Facebook, which has no PyPI release.
+it is on PyPI. `WITH_FACEBOOK=0` builds without Facebook.
 
 ## Publish
 
 The `docker` workflow builds and pushes the image (amd64 and arm64) for a `vX.Y.Z` tag, which
-also moves `latest`. For the sources in private repositories it needs
-two repository secrets, each a fine-grained token with read access to **Contents**:
-
-| Secret | Repository |
-| --- | --- |
-| `AIMM_SOURCES_TOKEN` | unitysvc-labs/aimm-ebay |
-| `FACEBOOK_SOURCE_TOKEN` | BoPeng/aimm-facebook |
+also moves `latest`. `aimm-ebay` is in a private repository and not on PyPI, so while it is, the
+workflow needs the repository secret `AIMM_SOURCES_TOKEN`: a fine-grained token with read access
+to the **Contents** of unitysvc-labs/aimm-ebay.
 
 ## The UnitySVC marketplace
 
