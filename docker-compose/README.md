@@ -77,7 +77,7 @@ also moves `latest`.
 
 ## The UnitySVC marketplace
 
-`services/specs/unitysvc-labs/aimm-unitysvc/` is the recipe that runs this image as a UnitySVC
+`services/specs/labs/aimm-unitysvc/` is the recipe that runs this image as a UnitySVC
 container service, in the format of
 [open-source-catalog](https://github.com/unitysvc-labs/open-source-catalog). To publish it:
 

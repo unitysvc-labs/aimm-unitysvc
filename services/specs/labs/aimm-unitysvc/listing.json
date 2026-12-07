@@ -15,9 +15,19 @@
     }
   },
   "list_price": {
-    "type": "base_cost"
+    "description": "$15 / month | $13 platform compute plus $2 for eBay search, billed by the minute while the instance runs",
+    "prices": [
+      {
+        "type": "base_cost"
+      },
+      {
+        "price": "2.00",
+        "type": "one_month"
+      }
+    ],
+    "type": "add"
   },
-  "name": "unitysvc-labs/aimm-unitysvc",
+  "name": "labs/aimm-unitysvc",
   "service_options": {
     "enrollment": {
       "limit_per_customer": 1

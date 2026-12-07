@@ -32,7 +32,11 @@ The configuration, history, logs and saved Facebook login are kept in the `aimm-
 
 ## Cost and size
 
-The instance runs on the `small` size and you pay the platform's cost for it while it runs, including idle time, plus the AI requests and notifications it makes. Facebook Marketplace is searched in a Chromium browser, which is what the size is for.
+The instance costs $15 a month while it runs, idle time included, billed by the minute: the platform's compute cost for the `small` size ($13) plus $2 for eBay search. The AI requests and notifications it makes are billed separately. Facebook Marketplace is searched in a Chromium browser, which is what the size is for.
+
+## How often it searches
+
+The same search is sent to eBay at most every 10 minutes and to Facebook at most every 30 minutes, whatever `search_interval` or `start_at` say and also when you ask to search now. In between, aimm uses the results of the last search.
 
 ## Facebook
 
