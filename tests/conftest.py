@@ -28,9 +28,10 @@ class FakeResponse:
 
 @pytest.fixture(autouse=True)
 def environment(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Tests set UNITYSVC_API_KEY and UNITYSVC_API_BASE_URL themselves."""
+    """Tests set the UNITYSVC_* variables they need themselves."""
     monkeypatch.delenv("UNITYSVC_API_KEY", raising=False)
     monkeypatch.delenv("UNITYSVC_API_BASE_URL", raising=False)
+    monkeypatch.delenv("UNITYSVC_API_URL", raising=False)
 
 
 @pytest.fixture(autouse=True)

@@ -42,7 +42,8 @@ def test_every_unitysvc_class_owns_the_table() -> None:
 
 def test_the_shared_key_is_every_sections_key() -> None:
     config = load(f'[unitysvc]\napi_key = "{KEY}"\n' + SECTIONS)
-    assert config.owned == {"unitysvc": {"api_key": KEY}}
+    # other installed plugins may own tables too, so look at this one only
+    assert config.owned["unitysvc"] == {"api_key": KEY}
     assert config.ai["unitysvc"].api_key == KEY
     assert config.notification["unitysvc"].api_key == KEY  # type: ignore[attr-defined]
     assert [c.name for c in config.user.channels()] == ["unitysvc"]
@@ -69,7 +70,7 @@ def test_the_shared_key_may_be_a_variable(monkeypatch: pytest.MonkeyPatch) -> No
 def test_without_the_table_the_key_is_unitysvc_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("UNITYSVC_API_KEY", KEY)
     config = load(SECTIONS)
-    assert config.owned == {}
+    assert "unitysvc" not in config.owned
     assert config.ai["unitysvc"].api_key == KEY
     assert config.notification["unitysvc"].api_key == KEY  # type: ignore[attr-defined]
     # a table without a key leaves the key to the environment too
