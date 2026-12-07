@@ -15,7 +15,7 @@
     }
   },
   "list_price": {
-    "description": "$15 / month | For the software and its deployment, billed by the minute while the instance runs",
+    "description": "$15 / month | For a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching",
     "prices": [
       {
         "type": "base_cost"

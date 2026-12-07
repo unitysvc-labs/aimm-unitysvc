@@ -32,7 +32,7 @@ The configuration, history, logs and saved Facebook login are kept in the `aimm-
 
 ## Cost and size
 
-$15 a month pays for the software and its deployment on the `small` size, billed by the minute while your instance runs, idle time included. Searches on eBay and Facebook are not charged. The AI requests and notifications it makes are billed separately. Facebook Marketplace is searched in a Chromium browser, which is what the size is for.
+$15 a month for a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching. The AI requests and notifications it makes are billed separately. Facebook Marketplace is searched in a Chromium browser, which is what the size is for.
 
 ## How often it searches
 
