@@ -6,8 +6,8 @@ import base64
 from typing import Any, Dict, List
 
 import pytest
-from ai_marketplace_monitor import ai as core_ai
-from ai_marketplace_monitor.ai import (
+from aimm_core import ai as core_ai
+from aimm_core.ai import (
     EVALUATE_SYSTEM,
     SUMMARY_SYSTEM,
     SUMMARY_TIMEOUT,
@@ -17,9 +17,9 @@ from ai_marketplace_monitor.ai import (
     retry_after,
     supported_ai_backends,
 )
-from ai_marketplace_monitor.listing import Listing
-from ai_marketplace_monitor.marketplaces.base import ItemConfig, MarketplaceConfig
-from ai_marketplace_monitor.plugins import registry
+from aimm_core.listing import Listing
+from aimm_core.marketplaces.base import ItemConfig, MarketplaceConfig
+from aimm_core.plugins import registry
 
 from aimm_unitysvc import ai as unitysvc_ai
 from aimm_unitysvc.ai import UnitySVCAIConfig, UnitySVCBackend

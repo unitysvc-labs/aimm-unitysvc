@@ -1,0 +1,25 @@
+# AI Marketplace Monitor for UnitySVC, with Docker Compose.
+#
+# Keep this file next to a `.env` file (copy .env.example and fill it in), then run
+#   docker compose up -d
+# and open http://localhost:8467 (AIMM_WEBUI_USERNAME and AIMM_WEBUI_PASSWORD of .env; without a
+# password, admin and the one in ./data/webui-password).
+# Settings and secrets go in .env, so this file needs no edits. Guide: README.md
+
+name: aimm-unitysvc
+
+services:
+  aimm:
+    image: ${AIMM_IMAGE:-ghcr.io/unitysvc-labs/aimm-unitysvc:latest}
+    container_name: aimm-unitysvc
+    restart: unless-stopped
+    # every variable in .env reaches aimm: credentials, API keys, TZ, PUID and PGID
+    env_file: .env
+    ports:
+      # this computer only; AIMM_BIND=0.0.0.0 serves the network too
+      - "${AIMM_BIND:-127.0.0.1}:${AIMM_PORT:-8467}:8467"
+    volumes:
+      # config.toml, the SQLite store, the logs and the web UI's password
+      - ./data:/data
+    # Chromium needs more than Docker's default 64 MB
+    shm_size: 1gb

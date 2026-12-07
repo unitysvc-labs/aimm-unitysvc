@@ -1,0 +1,9 @@
+# the build context is the repository's root: this package and the image's files only
+*
+!pyproject.toml
+!README.md
+!LICENSE
+!src/
+!docker/
+**/__pycache__
+**/*.pyc

@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from typing import Any, ClassVar, Dict, List, Mapping, Type
 
 import requests  # type: ignore
-from ai_marketplace_monitor.ai import AIBackend, AIConfig, ListingImage
-from ai_marketplace_monitor.utils import hilight
+from aimm_core.ai import AIBackend, AIConfig, ListingImage
+from aimm_core.utils import hilight
 
 from .gateway import (
     API_KEY_ENV,

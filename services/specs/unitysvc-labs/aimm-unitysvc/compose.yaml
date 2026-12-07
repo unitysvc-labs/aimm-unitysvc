@@ -1,0 +1,18 @@
+# AI Marketplace Monitor, one private instance per enrollment. The image is built from this
+# repository (docker/); the channel supplies the sign-in and the enrollment's UnitySVC key.
+services:
+  aimm:
+    image: ghcr.io/unitysvc-labs/aimm-unitysvc:0.1.0
+    ports:
+      - 8467
+    volumes:
+      # config.toml, the SQLite store, the logs and the MCP token (offering.json, `volumes`)
+      - data:/data
+    healthcheck:
+      test: [CMD, curl, -fsS, "http://127.0.0.1:8467/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+volumes:
+  data:

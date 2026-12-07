@@ -7,10 +7,10 @@ from typing import Any, Dict, List
 from unittest.mock import MagicMock
 
 import pytest
-from ai_marketplace_monitor.ai import AIResponse
-from ai_marketplace_monitor.channels import notification_section, supported_channels
-from ai_marketplace_monitor.listing import Listing
-from ai_marketplace_monitor.notification import NotificationStatus
+from aimm_core.ai import AIResponse
+from aimm_core.channels import notification_section, supported_channels
+from aimm_core.listing import Listing
+from aimm_core.notification import NotificationStatus
 
 from aimm_unitysvc import notify
 from aimm_unitysvc.notify import UnitySVCNotificationConfig, listing_extras

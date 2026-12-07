@@ -11,10 +11,10 @@ from urllib.parse import urlsplit
 
 import pytest
 import requests  # type: ignore
-from ai_marketplace_monitor.engine import Engine, EngineOptions, MemorySource
-from ai_marketplace_monitor.evaluations import NOTIFIED, REJECTED, iter_evaluations
-from ai_marketplace_monitor.seller import Seller
-from ai_marketplace_monitor.testing import (
+from aimm_core.engine import Engine, EngineOptions, MemorySource
+from aimm_core.evaluations import NOTIFIED, REJECTED, iter_evaluations
+from aimm_core.seller import Seller
+from aimm_core.testing import (
     DemoMarketplace,
     MemoryStore,
     demo_listing,

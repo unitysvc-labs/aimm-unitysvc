@@ -1,0 +1,3 @@
+# Packages built from GitHub because they are not on PyPI: name, repository, commit. A line here
+# wins over the version in requirements.txt.
+# (none at present: every package is on PyPI)

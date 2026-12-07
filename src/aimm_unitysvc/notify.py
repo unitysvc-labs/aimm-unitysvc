@@ -5,8 +5,8 @@ from logging import Logger
 from typing import Any, ClassVar, Dict, List, Mapping, Sequence, Type
 
 import requests  # type: ignore
-from ai_marketplace_monitor.listing import Listing
-from ai_marketplace_monitor.notification import (
+from aimm_core.listing import Listing
+from aimm_core.notification import (
     CHANNEL,
     PushNotificationConfig,
     notification_field,
