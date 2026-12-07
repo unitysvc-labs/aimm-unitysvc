@@ -25,7 +25,7 @@ def parsed(environ: Dict[str, str], facebook: bool = True) -> Dict[str, Any]:
 
 
 def test_without_keys_only_unitysvc_and_the_user() -> None:
-    assert set(parsed({})) == {"ai", "notification", "user"}
+    assert set(parsed({})) == {"ai", "notification", "email", "user"}
 
 
 def test_marketplaces_whose_settings_are_given() -> None:

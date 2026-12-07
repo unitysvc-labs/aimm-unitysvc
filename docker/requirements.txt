@@ -1,9 +1,10 @@
 # The aimm packages in the image, as released on PyPI. aimm-unitysvc is built from this
 # repository itself. A package that is not released yet is listed in sources.txt too, and its
 # commit there is used instead; delete that line once the version here is on PyPI.
-aimm-core==0.1.0
-aimm-webui==0.1.0
-aimm-configure==0.1.0
+aimm-core==0.2.0
+aimm-webui==0.2.0
+aimm-configure==0.2.0
+aimm-email==0.2.0
 aimm-mcp==0.1.0
 aimm-browser==0.1.0
 aimm-ebay==0.1.1

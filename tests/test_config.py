@@ -13,7 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     import tomli as tomllib
 
-from aimm_unitysvc import UnitySVCBackend, UnitySVCNotificationConfig
+from aimm_unitysvc import UnitySVCBackend, UnitySVCEmailConfig, UnitySVCNotificationConfig
 from aimm_unitysvc.gateway import check_shared
 from tests.conftest import KEY
 
@@ -37,6 +37,7 @@ def test_every_unitysvc_class_owns_the_table() -> None:
     assert section_owners()["unitysvc"] == [
         UnitySVCBackend,
         UnitySVCNotificationConfig,
+        UnitySVCEmailConfig,
     ]
 
 

@@ -20,6 +20,10 @@ HEADER = """\
 # alerts in your UnitySVC inbox, and wherever your notification preferences send them
 [notification.unitysvc]
 
+# alerts and the daily digest by email, with photos, to your UnitySVC account's address
+[email.unitysvc]
+# digest_at = "08:00"
+
 # who is notified (aimm needs one); without notify_with, by every notification section
 [user]
 """

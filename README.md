@@ -10,7 +10,9 @@ one UnitySVC account and one key:
   digest: the platform's balanced model by default, or your own OpenAI or Anthropic key. An
   AI section may name a capability tier instead.
 - **Notifications**: alerts in your UnitySVC inbox and wherever your UnitySVC notification
-  preferences send them (email among them), or through a UnitySVC service such as Discord.
+  preferences send them, or through a UnitySVC service such as Discord.
+- **Email**: alerts with the listings' photos, and the full daily digest, to your account's
+  address.
 
 ## Install
 
@@ -89,6 +91,18 @@ service = "labs/msg-to-discord"
 
 To have the alerts and the daily digest by email, set an email destination in your UnitySVC
 notification preferences: `notify` delivers there too.
+
+### Email
+
+```toml
+[email.unitysvc]
+digest_at = "08:00"   # optional: the daily digest by email
+```
+
+It needs nothing else: UnitySVC's `email` service sends to the verified address of your
+account (and to the copy chosen in your preferences), with your API key. The messages are
+those of [aimm-email](https://github.com/BoPeng/aimm-email), which this plugin installs; for
+another mail server use `[email.gmail]` or an `[email.<name>]` section of its own.
 
 ### In the configure chat
 
