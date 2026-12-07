@@ -7,9 +7,9 @@ from typing import Any, Dict, List, Mapping
 
 import pytest
 import requests  # type: ignore
-from ai_marketplace_monitor.ai import supported_ai_backends
-from ai_marketplace_monitor.channels import supported_channels
 from aimm_configure import ConfigTools, guide
+from aimm_core.ai import supported_ai_backends
+from aimm_core.channels import supported_channels
 
 from aimm_unitysvc import UnitySVCBackend, UnitySVCNotificationConfig
 from aimm_unitysvc import configure as tools

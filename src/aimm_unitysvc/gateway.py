@@ -24,7 +24,7 @@ API_KEY_PREFIX = "svcpass_"
 API_KEY_RE = re.compile(r"svcpass_[A-Za-z0-9_-]+")
 REDACTED = "<redacted>"
 # where messages from aimm say they come from
-PROJECT_URL = "https://github.com/BoPeng/ai-marketplace-monitor"
+PROJECT_URL = "https://github.com/BoPeng/aimm-core"
 # the table of settings every UnitySVC section shares, and its options
 SHARED_SECTION = "unitysvc"
 SHARED_OPTIONS = ("api_key", "base_url")

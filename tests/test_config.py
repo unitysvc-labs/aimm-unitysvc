@@ -6,7 +6,7 @@ import sys
 from typing import Any, List
 
 import pytest
-from ai_marketplace_monitor.config import Config, section_owners
+from aimm_core.config import Config, section_owners
 
 if sys.version_info >= (3, 11):
     import tomllib

@@ -6,21 +6,21 @@ readme = "README.md"
 authors = [{ name = "Bo Peng", email = "ben.bob@gmail.com" }]
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
-keywords = ["ai-marketplace-monitor", "aimm", "unitysvc"]
+keywords = ["aimm-core", "aimm", "unitysvc"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3",
 ]
-dependencies = ["ai-marketplace-monitor>=1.0.0.dev0,<2", "requests>=2.30.0"]
+dependencies = ["aimm-core>=0.1.0,<1", "requests>=2.30.0"]
 
 [project.urls]
 Homepage = "https://github.com/unitysvc-labs/aimm-unitysvc"
 
-[project.entry-points."ai_marketplace_monitor.ai"]
+[project.entry-points."aimm_core.ai"]
 unitysvc = "aimm_unitysvc:UnitySVCBackend"
 
-[project.entry-points."ai_marketplace_monitor.notification"]
+[project.entry-points."aimm_core.notification"]
 unitysvc = "aimm_unitysvc:UnitySVCNotificationConfig"
 
 [build-system]
@@ -39,7 +39,7 @@ dev = [
 
 [tool.uv.sources]
 # develop against the core in the sibling checkout
-ai-marketplace-monitor = { path = "../aimm", editable = true }
+aimm-core = { path = "../aimm-core", editable = true }
 aimm-configure = { path = "../aimm-configure", editable = true }
 
 [tool.pytest.ini_options]
@@ -104,11 +104,11 @@ unfixable = [
 ]
 
 [tool.ruff.lint.flake8-bugbear]
-extend-immutable-calls = ["ai_marketplace_monitor.notification.notification_field"]
+extend-immutable-calls = ["aimm_core.notification.notification_field"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["aimm_unitysvc"]
-known-third-party = ["ai_marketplace_monitor", "aimm_configure"]
+known-third-party = ["aimm_core", "aimm_configure"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

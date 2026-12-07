@@ -91,7 +91,6 @@ COPY docker/seed_config.py /usr/local/lib/aimm/seed_config.py
 COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/aimm-entrypoint
 COPY --chmod=755 docker/aimm-start.sh /usr/local/bin/aimm-start
 COPY --chmod=755 docker/aimm-wrapper.sh /usr/local/bin/aimm
-RUN ln -s aimm /usr/local/bin/ai-marketplace-monitor
 
 EXPOSE 8467
 
