@@ -1,9 +1,9 @@
 # Packages built from GitHub because they are not on PyPI: name, repository, commit. A line here
 # wins over the version in requirements.txt. aimm-facebook has no PyPI release at all.
-aimm-core       BoPeng/aimm-core                     4968261b16e55c3c9c99a01e0dd86a65deb4b2f5 # aimm-core-rename
-aimm-webui      BoPeng/aimm-webui                    5ee3dc7893f67a41d0f62f4a93c982c0688a3bdd # aimm-core-rename
-aimm-configure  BoPeng/aimm-configure                bd103342781ff2c917c6871f405b338f01e6ecae # aimm-core-rename
-aimm-mcp        BoPeng/aimm-mcp                      3b595b48894a8aa5ac07a5d8cd7fe6be6fa82781 # aimm-core-rename
-aimm-browser    BoPeng/aimm-browser                  38ed6e08a11b2ee9d3f6547c97d3a182dbe82b34 # aimm-core-rename
+aimm-core       BoPeng/aimm-core                     b01b32ada1f79a75fbebf2b94acd0422f3a1bf6e # main
+aimm-webui      BoPeng/aimm-webui                    07f5dbb2ec6fe4facef4d15ef8d0e8f24b30d409 # main
+aimm-configure  BoPeng/aimm-configure                e4ffc0fb9976b763ab332e397acfe86cc8b99d00 # main
+aimm-mcp        BoPeng/aimm-mcp                      d659c8cf233a754ebf3c609a9a501e739d595f78 # main
+aimm-browser    BoPeng/aimm-browser                  455f89b8371d22d400e2c2e7c3c0b61cc6f74ddf # main
 aimm-ebay       unitysvc-labs/aimm-ebay              9d368480285bdfe578a6e1568b95e722be05264d # aimm-core-rename
 aimm-facebook   BoPeng/aimm-facebook                 10b404401c8cd3f78d575e907ab0471b1ad2a909 # core-port
