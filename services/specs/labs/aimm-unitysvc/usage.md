@@ -36,7 +36,7 @@ $15 a month for a long-running computing instance, billed by the minute, so you 
 
 ## How often it searches
 
-Scheduled searches are at least 10 minutes apart on eBay and 30 minutes apart on Facebook: a shorter `search_interval`, or `start_at` times closer together, are refused. You can search now at any time, for example to try other search phrases.
+This app is intended for personal (non-commercial) use and allows a minimum of 30 minutes between scheduled searches. A shorter `search_interval`, or `start_at` times closer together, are refused. You can search now at any time, for example to try other search phrases.
 
 ## Facebook
 
