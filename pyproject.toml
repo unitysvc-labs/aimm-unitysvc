@@ -121,4 +121,4 @@ line-length = 99
 
 # the Docker image's files are not part of the package
 [tool.hatch.build.targets.sdist]
-exclude = ["docker", "docker-compose", "services", "tests/test_docker_seed_config.py", ".github"]
+exclude = ["docker", "docker-compose", "services", "tests/test_docker_seed_config.py", "tests/test_docker_start.py", ".github"]
