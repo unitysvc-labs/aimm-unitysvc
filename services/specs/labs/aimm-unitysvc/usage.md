@@ -8,14 +8,17 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
 
 1. **Fund your wallet.** Register a UnitySVC account and add funds. This is a premium service.
 2. **Choose how you sign in to your instance:** the **Web UI username** and **password** (at least 12 characters) of the enrollment. The password cannot be retrieved; if you forget it, set a new one in the enrollment's parameters. To have less to remember, you can use the same values as your Facebook login.
-3. **Set where aimm reaches you:** choose your notification destination on your **Profile** page. Without one, alerts appear in your UnitySVC inbox only.
-4. **Enroll** with a UnitySVC API key (**Developer > API Keys**) allowed to use the `llm` and `notify` services. Optional: your Facebook username and password, which help the Facebook login.
-5. **Open your instance** and say what you are looking for in the configure chat or the config editor.
+3. **Choose your AI (`/ai`)** on your **Profile** page. It rates the listings.
+   - Do nothing to use the platform's **balanced** model, billed to your wallet.
+   - Or use your own OpenAI, Anthropic or other provider key: save it under **Developer > Secrets** (for example `OPENAI_API_KEY`), then choose one of that provider's models that reads images. The provider bills you for the usage.
+4. **Choose where aimm reaches you (`/notify`)**, also on your **Profile** page. Without a destination, alerts appear in your UnitySVC inbox only.
+5. **Enroll** with a UnitySVC API key (**Developer > API Keys**). If you restrict the key, allow `ai`, `notify` and the AI model you chose. Optional: your Facebook username and password, which help the Facebook login.
+6. **Open your instance** and say what you are looking for in the configure chat or the config editor.
 
 ## Cost
 
 - **The instance:** $15 a month, billed by the minute while it runs. Stop it when you are not searching.
-- **AI and notifications:** billed to your account at each service's price. A single `msg-to-*` notification channel, such as `msg-to-discord`, is free.
+- **AI and notifications:** billed to your account at each service's price. With your own provider key, the gateway is free and the provider bills you. A single `msg-to-*` notification channel, such as `msg-to-discord`, is free.
 
 ## Good to know
 
@@ -27,4 +30,4 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
 
 - [aimm](https://github.com/BoPeng/aimm-core): items and general settings
 - [eBay](https://github.com/unitysvc-labs/aimm-ebay) and [Facebook Marketplace](https://github.com/BoPeng/aimm-facebook): marketplace settings
-- [UnitySVC AI and notifications](https://github.com/unitysvc-labs/aimm-unitysvc): another AI tier, or delivery to a particular service (your API key must allow it)
+- [UnitySVC AI and notifications](https://github.com/unitysvc-labs/aimm-unitysvc): a different AI tier for aimm, or delivery to a particular service (your API key must allow it)
