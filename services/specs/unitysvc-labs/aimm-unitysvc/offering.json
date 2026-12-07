@@ -26,7 +26,7 @@
     "price": "0",
     "type": "constant"
   },
-  "service_type": "container",
+  "service_type": "buy_and_sell",
   "status": "ready",
   "summary": "Your own AI marketplace monitor: describe what you want, let AI rate new eBay and Facebook Marketplace listings, and get notified of good deals through UnitySVC.",
   "time_created": "2026-12-06T00:00:00Z",
