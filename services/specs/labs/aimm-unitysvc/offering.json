@@ -161,7 +161,7 @@
           ]
         }
       },
-      "resources": "small",
+      "resources": "small:resumable",
       "type": "enrollable",
       "volumes": {
         "data": {
