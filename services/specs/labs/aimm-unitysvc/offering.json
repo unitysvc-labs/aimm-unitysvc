@@ -84,11 +84,9 @@
             "FACEBOOK_USERNAME": {
               "default": "none",
               "description": "Optional, to help aimm log in to Facebook: the email or phone number of your Facebook account. It is not your sign-in to aimm. Leave it as none to skip.",
-              "format": "password",
               "minLength": 4,
               "title": "Facebook username (optional)",
-              "type": "string",
-              "writeOnly": true
+              "type": "string"
             },
             "TIMEZONE": {
               "default": "America/Chicago",
@@ -137,6 +135,16 @@
           "UNITYSVC_API_KEY": "svcpass_ops_test_placeholder_not_a_real_key",
           "WEBUI_PASSWORD": "unitysvc-ops-test-password-0001",
           "WEBUI_USERNAME": "admin"
+        },
+        "ui_schema": {
+          "ui:order": [
+            "WEBUI_USERNAME",
+            "WEBUI_PASSWORD",
+            "FACEBOOK_USERNAME",
+            "FACEBOOK_PASSWORD",
+            "TIMEZONE",
+            "*"
+          ]
         }
       },
       "resources": "small",
