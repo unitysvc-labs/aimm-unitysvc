@@ -6,10 +6,13 @@ aimm searches marketplaces for the items you describe, has an AI rate the listin
 and tells you about the good ones. This plugin lets aimm do all of that through UnitySVC, with
 one UnitySVC account and one key:
 
-- **AI**: UnitySVC's AI gateway rates listings and writes the daily digest. You choose a
-  capability tier; UnitySVC picks the model behind it and fails over when one is down.
+- **AI**: the AI you chose on your UnitySVC profile rates listings and writes the daily
+  digest: the platform's balanced model by default, or your own OpenAI or Anthropic key. An
+  AI section may name a capability tier instead.
 - **Notifications**: alerts in your UnitySVC inbox and wherever your UnitySVC notification
-  preferences send them (email among them), or through a UnitySVC service such as Discord.
+  preferences send them, or through a UnitySVC service such as Discord.
+- **Email**: alerts with the listings' photos, and the full daily digest, to your account's
+  address.
 
 ## Install
 
@@ -54,13 +57,13 @@ sections as you like.
 
 ```toml
 [ai.unitysvc]
-model = "balanced"        # the capability tier, e.g. fast, balanced (default) or premium
+# model = "balanced"      # unset: your profile's AI (/ai); else a tier; balanced reads photos
 # api_key = "${UNITYSVC_API_KEY}"
 
 # another tier, for the items that name it in their `ai` option
 [ai.cheap]
 provider = "unitysvc"
-model = "fast"
+model = "fast"            # text only: it does not look at photos
 ```
 
 Every option of aimm's AI sections works here too: `rate_limit`, `max_retries`, `timeout`,
@@ -88,6 +91,18 @@ service = "labs/msg-to-discord"
 
 To have the alerts and the daily digest by email, set an email destination in your UnitySVC
 notification preferences: `notify` delivers there too.
+
+### Email
+
+```toml
+[email.unitysvc]
+digest_at = "08:00"   # optional: the daily digest by email
+```
+
+It needs nothing else: UnitySVC's `email` service sends to the verified address of your
+account (and to the copy chosen in your preferences), with your API key. The messages are
+those of aimm's own email. For another mail server, use an `[email.<name>]` section with its
+settings, or `[email.gmail]` with [aimm-email](https://github.com/BoPeng/aimm-email).
 
 ### In the configure chat
 

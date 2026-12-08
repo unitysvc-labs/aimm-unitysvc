@@ -1,33 +1,59 @@
-"""Write the first /data/config.toml of the container: aimm set up for UnitySVC.
+"""Write the configuration of the container, in /data: aimm set up for UnitySVC.
 
-An existing file is never touched: it is the user's, edited in the web UI.
+- ``config.toml``: the UnitySVC sections, and the marketplaces the environment sets up. The
+  image writes it at every start and makes it read-only.
+- ``aimm.toml``: the user's own file, laid over it (``aimm --config``), written once. The web
+  UI and the configure chat edit it, and aimm keeps the account ``aimm``'s database, log and
+  Facebook login under that name.
+
+A ``config.toml`` of an earlier image was the user's file: it becomes ``aimm.toml``.
 """
 
 import json
 import os
+import sys
 from pathlib import Path
-from typing import Mapping
+from typing import Any, Dict, Mapping
 
-HEADER = """\
-# AI Marketplace Monitor with UnitySVC. Edit it here or in the web UI.
-# ${NAME} reads the environment variable NAME (.env of the compose file).
+if sys.version_info >= (3, 11):
+    import tomllib
+else:
+    import tomli as tomllib
 
-# AI ratings and digests, by UnitySVC (UNITYSVC_API_KEY). model: fast, balanced or premium
+BASE = "config.toml"
+MINE = "aimm.toml"
+# the first line of the config.toml this script writes
+MANAGED = "# Written by the image at every start: put your settings in aimm.toml."
+
+UNITYSVC = """\
+# AI ratings and digests, by UnitySVC (UNITYSVC_API_KEY): the AI chosen on your UnitySVC
+# profile (by default the platform's balanced model)
 [ai.unitysvc]
-model = "balanced"
 
 # alerts in your UnitySVC inbox, and wherever your notification preferences send them
 [notification.unitysvc]
 
-# who is notified (aimm needs one); without notify_with, by every notification section
-[user]
+# alerts by email, with photos, to your UnitySVC account's address
+[email.unitysvc]
 """
 
 EBAY = """\
 [marketplace.ebay]
 app_id = "${EBAY_APP_ID}"
 cert_id = "${EBAY_CERT_ID}"
-# search_city = "77002"   # a postal code; without one, the whole country
+"""
+
+YOURS = """\
+# Your settings: what to look for, and whatever you add or change. This file is laid over
+# config.toml, which has the UnitySVC sections and cannot be edited.
+# ${NAME} reads the environment variable NAME.
+
+# To change a section of config.toml, repeat its header here with the option, for example:
+# [email.unitysvc]
+# enabled = false       # no alerts by email
+# digest_at = "08:00"   # or: the daily digest by email
+# [ai.unitysvc]
+# model = "balanced"    # a UnitySVC tier instead of your profile's AI
 """
 
 ITEM = """\
@@ -44,44 +70,109 @@ def commented(block: str, why: str) -> str:
     return "\n".join([f"# {why}", *lines]) + "\n"
 
 
-def starter_config(environ: Mapping[str, str], facebook: bool) -> str:
-    parts = [HEADER]
-    if environ.get("EBAY_APP_ID") and environ.get("EBAY_CERT_ID"):
+def _ebay_ready(environ: Mapping[str, str]) -> bool:
+    return bool(environ.get("EBAY_APP_ID") and environ.get("EBAY_CERT_ID"))
+
+
+def _facebook_ready(environ: Mapping[str, str]) -> bool:
+    # aimm rejects the whole config if the section has no login
+    names = ("FACEBOOK_SEARCH_CITY", "FACEBOOK_USERNAME", "FACEBOOK_PASSWORD")
+    return all(environ.get(name) for name in names)
+
+
+def _facebook_section(city: str) -> str:
+    # a TOML basic string is written as a JSON string is
+    return f"[marketplace.facebook]\nsearch_city = {json.dumps(city)}\n"
+
+
+def base_config(environ: Mapping[str, str], facebook: bool) -> str:
+    """config.toml: the UnitySVC sections, and the marketplaces whose settings are given."""
+    parts = [f"{MANAGED}\n", UNITYSVC]
+    if _ebay_ready(environ):
         parts.append(EBAY)
-    else:
+    if facebook and _facebook_ready(environ):
+        parts.append(_facebook_section(environ["FACEBOOK_SEARCH_CITY"]))
+    return "\n".join(parts)
+
+
+def user_config(environ: Mapping[str, str], facebook: bool) -> str:
+    """The first aimm.toml: comments only, with how to add what config.toml does not have."""
+    parts = [YOURS]
+    if not _ebay_ready(environ):
         parts.append(
             commented(
                 EBAY,
-                "eBay: uncomment, with EBAY_APP_ID and EBAY_CERT_ID set or your keys written here",
+                "eBay: uncomment and write your keys here (or set EBAY_APP_ID and EBAY_CERT_ID)",
             )
         )
-    if facebook:
-        city = environ.get("FACEBOOK_SEARCH_CITY", "")
-        # a TOML basic string is written as a JSON string is
-        section = f"[marketplace.facebook]\nsearch_city = {json.dumps(city or 'houston')}\n"
-        # aimm rejects the whole config if the section has no login
-        ready = city and environ.get("FACEBOOK_USERNAME") and environ.get("FACEBOOK_PASSWORD")
+    if facebook and not _facebook_ready(environ):
         why = (
             "Facebook Marketplace: uncomment, set search_city (the code after /marketplace/ in\n"
             "# its URL), and set FACEBOOK_USERNAME and FACEBOOK_PASSWORD or add username and password"
         )
-        parts.append(section if ready else commented(section, why))
+        city = environ.get("FACEBOOK_SEARCH_CITY") or "houston"
+        parts.append(commented(_facebook_section(city), why))
     parts.append(ITEM)
     return "\n".join(parts)
 
 
+def adopted(old: str, base: str) -> str:
+    """An earlier image's config.toml as the user's file.
+
+    A section of the new config.toml that it did not have is turned off, so that the upgrade
+    neither sends what was not sent before nor searches where it did not.
+    """
+    try:
+        data: Dict[str, Any] = tomllib.loads(old)
+    except tomllib.TOMLDecodeError:
+        return old  # aimm reports the error, and the user fixes it in the web UI
+    off = [
+        f"[{kind}.{name}]\nenabled = false\n"
+        for kind, sections in tomllib.loads(base).items()
+        for name in sections
+        if name not in data.get(kind, {})
+    ]
+    if not off:
+        return old
+    note = "# config.toml now has these; they are off, as you did not have them\n"
+    return old.rstrip("\n") + "\n\n" + note + "\n".join(off)
+
+
+def _write(path: Path, text: str, mode: int) -> None:
+    """Replace ``path`` whole, even if it is read-only."""
+    new = path.with_name(f".{path.name}.new")
+    new.unlink(missing_ok=True)
+    new.write_text(text, encoding="utf-8")
+    new.chmod(mode)
+    os.replace(new, path)
+
+
+def write_configs(home: Path, environ: Mapping[str, str], facebook: bool) -> None:
+    base_path, mine = home / BASE, home / MINE
+    base = base_config(environ, facebook)
+    if not mine.exists():
+        old = base_path.read_text(encoding="utf-8") if base_path.exists() else ""
+        if old and not old.startswith(MANAGED):
+            _write(mine, adopted(old, base), 0o600)
+            print(f"aimm: your settings moved from {base_path} to {mine}")
+        else:
+            _write(mine, user_config(environ, facebook), 0o600)
+            print(f"aimm: wrote a starter file to {mine}")
+    # the Facebook login saved before there were accounts
+    session = home / "facebook-session.json"
+    if session.exists() and not (home / f"aimm-{session.name}").exists():
+        session.rename(home / f"aimm-{session.name}")
+    _write(base_path, base, 0o444)
+
+
 def main() -> None:
-    path = Path(os.environ.get("AIMM_HOME", "/data")) / "config.toml"
-    if path.exists():
-        return
     try:
         import aimm_facebook  # noqa: F401
 
         facebook = True
     except ImportError:
         facebook = False
-    path.write_text(starter_config(os.environ, facebook), encoding="utf-8")
-    print(f"aimm: wrote a starter config to {path}")
+    write_configs(Path(os.environ.get("AIMM_HOME", "/data")), os.environ, facebook)
 
 
 if __name__ == "__main__":

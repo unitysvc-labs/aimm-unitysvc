@@ -6,7 +6,7 @@ services:
     ports:
       - 8467
     volumes:
-      # config.toml, the SQLite store, the logs and the MCP token (offering.json, `volumes`)
+      # config.toml, aimm.toml, the SQLite store, the logs and the MCP token (offering.json, `volumes`)
       - data:/data
     healthcheck:
       test: [CMD, curl, -fsS, "http://127.0.0.1:8467/api/health"]

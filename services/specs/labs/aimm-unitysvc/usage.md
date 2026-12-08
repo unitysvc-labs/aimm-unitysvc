@@ -11,9 +11,9 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
 3. **Choose your AI (`/ai`)** on your **Profile** page. It rates the listings.
    - Do nothing to use the platform's **balanced** model, billed to your wallet.
    - Or use your own OpenAI, Anthropic or other provider key: save it under **Developer > Secrets** (for example `OPENAI_API_KEY`), then choose one of that provider's models that reads images. The provider bills you for the usage.
-4. **Choose where aimm reaches you (`/notify`)**, also on your **Profile** page. Without a destination, alerts appear in your UnitySVC inbox only.
+4. **Choose where aimm reaches you (`/notify`)**, also on your **Profile** page. Without a destination, alerts appear in your UnitySVC inbox only. Alerts with photos are also emailed to your account's address (`/email`); if you do not want them, add `[email.unitysvc]` with `enabled = false` to your settings.
 5. **Enroll** with a UnitySVC API key (**Developer > API Keys**). If you restrict the key, allow `ai`, `notify` and the AI model you chose. Optional: your Facebook username and password, which help the Facebook login.
-6. **Open your instance** and say what you are looking for in the configure chat or the config editor.
+6. **Open your instance** and say what you are looking for in the configure chat or the config editor. For Facebook Marketplace, your settings also need `[marketplace.facebook]` with your `search_city`.
 
 ## Cost
 
@@ -22,6 +22,7 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
 
 ## Good to know
 
+- Your settings are in `aimm.toml`. `config.toml` under it has the UnitySVC sections and cannot be edited; to change one, repeat its header in `aimm.toml` with the new option.
 - Your settings, history and logins are kept in the `aimm-unitysvc` folder of your home.
 - Finish a Facebook CAPTCHA or code on the web UI's **Browser** page.
 - Facebook's terms govern your account and what you do with it. This service is not endorsed by or affiliated with Meta.

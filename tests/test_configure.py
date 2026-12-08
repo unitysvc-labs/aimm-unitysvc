@@ -333,9 +333,11 @@ async def test_the_chat_runs_the_tools(config: Path, monkeypatch: pytest.MonkeyP
     names = [n for n in chat.plugin_tools if n.startswith("unitysvc.")]
     assert sorted(names) == [
         "unitysvc.check_channel_key",
+        "unitysvc.check_email",
         "unitysvc.check_key",
         "unitysvc.find_service",
         "unitysvc.list_models",
+        "unitysvc.send_test_email",
     ]
 
     result = await chat.call("unitysvc.list_models", {"match": "bal"})
