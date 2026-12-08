@@ -12,7 +12,7 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
    - Do nothing to use the platform's **balanced** model, billed to your wallet.
    - Or use your own OpenAI, Anthropic or other provider key: save it under **Developer > Secrets** (for example `OPENAI_API_KEY`), then choose one of that provider's models that reads images. The provider bills you for the usage.
 4. **Choose where aimm reaches you (`/notify`)**, also on your **Profile** page. Without a destination, alerts appear in your UnitySVC inbox only. Alerts with photos are also emailed to your account's address (`/email`); if you do not want them, add `[email.unitysvc]` with `enabled = false` to your settings.
-5. **Enroll** with a UnitySVC API key (**Developer > API Keys**). If you restrict the key, allow `ai`, `notify` and the AI model you chose. Optional: your Facebook username and password, which help the Facebook login.
+5. **Enroll** and approve the access to `ai`, `notify` and `email`: the instance gets its own API key for them, so you do not create one. Optional: your Facebook username and password, which help the Facebook login.
 6. **Open your instance** and say what you are looking for in the configure chat or the config editor. eBay is set up already. For Facebook Marketplace, your settings also need `[marketplace.facebook]` with your `search_city`.
 
 ## Cost
@@ -31,4 +31,4 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
 
 - [aimm](https://github.com/BoPeng/aimm-core): items and general settings
 - [eBay](https://github.com/unitysvc-labs/aimm-ebay) and [Facebook Marketplace](https://github.com/BoPeng/aimm-facebook): marketplace settings
-- [UnitySVC AI and notifications](https://github.com/unitysvc-labs/aimm-unitysvc): a different AI tier for aimm, or delivery to a particular service (your API key must allow it)
+- [UnitySVC AI and notifications](https://github.com/unitysvc-labs/aimm-unitysvc): the AI, notification and email settings

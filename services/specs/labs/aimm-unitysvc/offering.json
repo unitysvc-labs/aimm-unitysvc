@@ -3,7 +3,7 @@
     "marketplace-monitoring | Searches marketplaces on a schedule for the items you describe, has an AI rate each new listing against your description, and notifies you of the good ones."
   ],
   "currency": "USD",
-  "description": "UnitySVC runs AI Marketplace Monitor (aimm) in a separate container for each enrollment, with its own HTTPS address. You describe what you are looking for; aimm searches on a schedule, an AI rates each new listing against your description, and you are notified of the good matches. The rating uses the AI you chose on your UnitySVC profile (the platform's balanced model by default, or your own provider key) and the alerts go to your UnitySVC notifications, with the UnitySVC API key you give when you enroll.\n\nEnroll in the base channel, give your UnitySVC API key, keep or replace the generated web UI password, open the instance address and add what to look for in the web UI or its configure chat. Facebook Marketplace needs your own Facebook account, and Facebook's terms govern what you do with it. Your searches, settings and history are kept in the aimm-unitysvc folder of your home. See How to use this service for setup and limitations.\n\n$15 a month for a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching. The AI requests and notifications it makes are billed separately.\n\nThis app is intended for personal (non-commercial) use and allows a minimum of 30 minutes between scheduled searches.",
+  "description": "UnitySVC runs AI Marketplace Monitor (aimm) in a separate container for each enrollment, with its own HTTPS address. You describe what you are looking for; aimm searches on a schedule, an AI rates each new listing against your description, and you are notified of the good matches. The rating uses the AI you chose on your UnitySVC profile (the platform's balanced model by default, or your own provider key) and the alerts go to your UnitySVC notifications, billed to your account through an API key the platform creates for your instance with the access you approve.\n\nEnroll in the base channel, approve the access it asks for, keep or replace the generated web UI password, open the instance address and add what to look for in the web UI or its configure chat. Facebook Marketplace needs your own Facebook account, and Facebook's terms govern what you do with it. Your searches, settings and history are kept in the aimm-unitysvc folder of your home. See How to use this service for setup and limitations.\n\n$15 a month for a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching. The AI requests and notifications it makes are billed separately.\n\nThis app is intended for personal (non-commercial) use and allows a minimum of 30 minutes between scheduled searches.",
   "details": {
     "features": [
       "AI ratings of every new listing against your own description",
@@ -43,6 +43,30 @@
             "write"
           ],
           "required": true
+        },
+        {
+          "justification": "Rates new listings with the AI you chose on your profile, billed to your wallet.",
+          "object": "service:ai",
+          "permissions": [
+            "invoke"
+          ],
+          "required": true
+        },
+        {
+          "justification": "Sends you alerts about good listings where you chose on your profile.",
+          "object": "service:notify",
+          "permissions": [
+            "invoke"
+          ],
+          "required": true
+        },
+        {
+          "justification": "Emails you alerts with photos at your account's address.",
+          "object": "service:email",
+          "permissions": [
+            "invoke"
+          ],
+          "required": true
         }
       ],
       "description": "One private aimm instance with its web UI. Settings, history and logins are kept in the aimm-unitysvc folder of your home.",
@@ -66,7 +90,7 @@
           "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
           "FACEBOOK_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "TZ": "{{ params.TIMEZONE }}",
-          "UNITYSVC_API_KEY": "{{ params.UNITYSVC_API_KEY }}"
+          "UNITYSVC_API_KEY": "{{ enrollment.apikey }}"
         }
       },
       "params": {
@@ -97,14 +121,6 @@
               "title": "Time zone",
               "type": "string"
             },
-            "UNITYSVC_API_KEY": {
-              "description": "A customer API key of your account, for the AI ratings and the notifications, which are billed to you. Create one under Developer > API Keys, limited to ai, notify and the AI model you chose if you want it to do no more.",
-              "format": "password",
-              "minLength": 20,
-              "title": "UnitySVC API key",
-              "type": "string",
-              "writeOnly": true
-            },
             "WEBUI_PASSWORD": {
               "default": "{{ token_urlsafe(18) }}",
               "description": "Generated for this enrollment; keep it or enter your own (at least 12 characters). Save it now: the platform keeps it as a secret and does not show it again.",
@@ -125,8 +141,7 @@
           "required": [
             "WEBUI_PASSWORD",
             "WEBUI_USERNAME",
-            "TIMEZONE",
-            "UNITYSVC_API_KEY"
+            "TIMEZONE"
           ],
           "type": "object"
         },
@@ -134,7 +149,6 @@
           "FACEBOOK_PASSWORD": "none",
           "FACEBOOK_USERNAME": "none",
           "TIMEZONE": "America/Chicago",
-          "UNITYSVC_API_KEY": "svcpass_ops_test_placeholder_not_a_real_key",
           "WEBUI_PASSWORD": "unitysvc-ops-test-password-0001",
           "WEBUI_USERNAME": "admin"
         }
