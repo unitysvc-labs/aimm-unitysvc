@@ -12,13 +12,20 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
    - Do nothing to use the platform's **balanced** model, billed to your wallet.
    - Or use your own OpenAI, Anthropic or other provider key: save it under **Developer > Secrets** (for example `OPENAI_API_KEY`), then choose one of that provider's models that reads images. The provider bills you for the usage.
 4. **Choose where aimm reaches you (`/notify`)**, also on your **Profile** page. Without a destination, alerts appear in your UnitySVC inbox only. Alerts with photos are also emailed to your account's address (`/email`); if you do not want them, add `[email.unitysvc]` with `enabled = false` to your settings.
-5. **Enroll** and approve the access to `ai`, `notify` and `email`: the instance gets its own API key for them, so you do not create one. Optional: your Facebook username and password, which help the Facebook login.
+5. **Enroll** and approve the access to `ai`, `notify` and `email`: the instance gets its own API key for them, so you do not create one. Approving the **support room** opens a private room with the seller. Optional: your Facebook username and password, which help the Facebook login.
 6. **Open your instance** and say what you are looking for in the configure chat or the config editor. eBay is set up already. For Facebook Marketplace, your settings also need `[marketplace.facebook]` with your `search_city`.
 
 ## Cost
 
 - **The instance:** $15 a month, billed by the minute while it runs. Stop it when you are not searching.
 - **AI and notifications:** billed to your account at each service's price. With your own provider key, the gateway is free and the provider bills you. A single `msg-to-*` notification channel, such as `msg-to-discord`, is free.
+
+## Support
+
+Your enrollment has a private **Support** room with the seller. Open it from your enrollment or from the **Messages** page and write what you need help with. Only you and the seller are members.
+
+- The room is open while your enrollment is active. It closes while the enrollment is paused, cancelled or expired.
+- Do not post passwords, API keys or verification codes.
 
 ## Good to know
 
