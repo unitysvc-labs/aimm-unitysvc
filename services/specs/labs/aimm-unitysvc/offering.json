@@ -61,8 +61,6 @@
           "AIMM_FACEBOOK_MIN_SEARCH_INTERVAL": "30m",
           "AIMM_WEBUI_PASSWORD": "{{ params.WEBUI_PASSWORD }}",
           "AIMM_WEBUI_USERNAME": "{{ params.WEBUI_USERNAME }}",
-          "EBAY_APP_ID": "${ secrets.EBAY_APP_ID }",
-          "EBAY_CERT_ID": "${ secrets.EBAY_CERT_ID }",
           "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
           "FACEBOOK_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "TZ": "{{ params.TIMEZONE }}",
