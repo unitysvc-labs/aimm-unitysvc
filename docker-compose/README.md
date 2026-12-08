@@ -93,7 +93,7 @@ container service, in the format of
 2. Set the repository secrets `UNITYSVC_SELLER_PRODUCTION_API_KEY` (a unitysvc-labs seller key)
    and `UNITYSVC_SELLER_PRODUCTION_API_URL`, and for staging the `..._STAGING_...` pair.
    Set `EBAY_APP_ID` and `EBAY_CERT_ID` too: the upload saves them as seller secrets
-   (`services/seller.secrets.txt`) for the platform's test instance, and stops without them.
-   Customers enter their own eBay keys.
+   (`services/seller.secrets.txt`), which the recipe gives every instance, and stops without
+   them.
 3. Run **Actions > Upload Data to Production** (or Staging). The upload also makes the service
    public in the marketplace.
