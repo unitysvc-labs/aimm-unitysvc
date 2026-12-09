@@ -69,6 +69,15 @@
           "required": true
         },
         {
+          "justification": "Reads the area on your profile and what you said you want to buy or sell, to suggest where to search and what to look for. They are only hints: you can search anywhere for anything.",
+          "object": "service:me",
+          "options": "profile=location&intents=buy,sell",
+          "permissions": [
+            "read"
+          ],
+          "required": false
+        },
+        {
           "justification": "Opens a private room between you and the seller, where you can ask for help.",
           "object": "resource:room",
           "options": "kind=support",
