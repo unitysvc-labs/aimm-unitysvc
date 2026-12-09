@@ -113,6 +113,13 @@ look up what these sections need, without changing anything at UnitySVC:
 for `service`), and `unitysvc.check_key` / `unitysvc.check_channel_key` (whether UnitySVC
 accepts the key).
 
+If `UNITYSVC_API_KEY` is set, the chat also starts with two hints from your UnitySVC profile,
+when you have allowed it to read them (the optional `service:me` access of the hosted
+service): the **location** you gave, and what you want to **buy** (your `buy` intents). The AI
+offers them (a place to search, items to create) and you can ask for anything else. Without the
+key, without your permission, with an empty profile, or when UnitySVC does not answer in a few
+seconds, the chat starts as usual. Your address is never read.
+
 ## Hosted
 
 In a hosted aimm (one engine for many users, one configuration file each), the deployment's

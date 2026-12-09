@@ -17,6 +17,7 @@ from .gateway import (
     PROJECT_URL,
     GatewayError,
     SharedSection,
+    default_api_key,
     gateway_url,
     shared_settings,
 )
@@ -73,6 +74,19 @@ class UnitySVCBackend(SharedSection, AIBackend):
         if "base_url" in shared:
             defaults["base_url"] = shared["base_url"]
         return defaults
+
+    @classmethod
+    def configure_context(cls: Type["UnitySVCBackend"], provider: str) -> str | None:
+        """What the customer's profile says, for aimm's configure chat (optional).
+
+        Only with ``UNITYSVC_API_KEY``, and only what the customer granted and filled in.
+        """
+        api_key = default_api_key()
+        if api_key is None:
+            return None
+        from .me import profile_context
+
+        return profile_context(api_key, gateway_url())
 
     @classmethod
     def option_help(cls: Type["UnitySVCBackend"]) -> Dict[str, Any]:
