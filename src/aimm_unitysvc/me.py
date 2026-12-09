@@ -91,7 +91,7 @@ def profile_context(api_key: str, base_url: str) -> str | None:
     lines: List[str] = []
     if location:
         lines.append(
-            f"The user has reported a location of {json.dumps(location)}, which can assist the "
+            f"The user has reported a location of {json.dumps(location, ensure_ascii=False)}, which can assist the "
             "set up of location but users can specify other locations."
         )
     if intents:
@@ -100,5 +100,5 @@ def profile_context(api_key: str, base_url: str) -> str | None:
             "creation of items to search. The items might have already been set up. You can "
             "prompt the users to create these items if no items have been set up."
         )
-        lines.extend(f"- {json.dumps(text)}" for text in intents)
+        lines.extend(f"- {json.dumps(text, ensure_ascii=False)}" for text in intents)
     return "\n".join(lines) or None

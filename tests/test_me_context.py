@@ -185,3 +185,14 @@ def test_the_gateway_of_the_environment_is_used(
     service = served(profile={"location": {"text": "Houston"}})
     UnitySVCBackend.configure_context("unitysvc")
     assert service.calls[0]["url"] == "https://api.staging.example.test/me/profile"
+
+
+def test_non_ascii_text_is_kept_as_written_and_stays_within_bounds(served: Any) -> None:
+    served(
+        profile={"location": {"text": "東京都"}},
+        intents=buy(*["買いたい自転車 " + "字" * 400 for _ in range(40)]),
+    )
+    text = me.profile_context(KEY, GATEWAY)
+    assert text is not None and '"東京都"' in text and "\\u" not in text
+    # at most 20 intents of 300 characters, and the quotes and dashes
+    assert len(text) < 20 * (me.MAX_INTENT + 10) + 600
