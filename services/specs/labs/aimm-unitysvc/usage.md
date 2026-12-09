@@ -12,8 +12,9 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
    - Do nothing to use the platform's **balanced** model, billed to your wallet.
    - Or use your own OpenAI, Anthropic or other provider key: save it under **Developer > Secrets** (for example `OPENAI_API_KEY`), then choose one of that provider's models that reads images. The provider bills you for the usage.
 4. **Choose where aimm reaches you (`/notify`)**, also on your **Profile** page. Without a destination, alerts appear in your UnitySVC inbox only. Alerts with photos are also emailed to your account's address (`/email`); if you do not want them, add `[email.unitysvc]` with `enabled = false` to your settings.
-5. **Enroll** and approve the access to `ai`, `notify` and `email`: the instance gets its own API key for them, so you do not create one. Approving the **support room** opens your private room with the seller, if you do not have it yet. Optional: your Facebook username and password, which help the Facebook login.
-6. **Open your instance** and say what you are looking for in the configure chat or the config editor. eBay is set up already. For Facebook Marketplace, your settings also need `[marketplace.facebook]` with your `search_city`.
+5. **Optional: tell aimm what you are looking for.** On your **Profile** page, set your **location** (a city is enough, for example "Houston, TX") and add what you want to buy under **intents**, in the `buy` category. aimm's configure chat uses them as hints for where to search and which items to create; you can still search anywhere for anything. Your address is never shared.
+6. **Enroll** and approve the access to `ai`, which is required, and to `notify`, `email` and your profile, which are optional: the instance gets its own API key for them, so you do not create one. Leave `notify` or `email` unapproved to turn that kind of alert off; aimm's attempts to send it are refused and logged. Approving the **support room** opens your private room with the seller, if you do not have it yet. Optional: your Facebook username and password, which help the Facebook login.
+7. **Open your instance** and say what you are looking for in the configure chat or the config editor. eBay is set up already. For Facebook Marketplace, your settings also need `[marketplace.facebook]` with your `search_city`.
 
 ## Cost
 
