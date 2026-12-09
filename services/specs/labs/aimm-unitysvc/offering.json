@@ -58,7 +58,7 @@
           "permissions": [
             "invoke"
           ],
-          "required": true
+          "required": false
         },
         {
           "justification": "Emails you alerts with photos at your account's address.",
@@ -66,7 +66,7 @@
           "permissions": [
             "invoke"
           ],
-          "required": true
+          "required": false
         },
         {
           "justification": "Opens a private room between you and the seller, where you can ask for help.",
