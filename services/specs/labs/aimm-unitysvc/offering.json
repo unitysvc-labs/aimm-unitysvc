@@ -58,7 +58,7 @@
           "permissions": [
             "invoke"
           ],
-          "required": true
+          "required": false
         },
         {
           "justification": "Emails you alerts with photos at your account's address.",
@@ -66,12 +66,12 @@
           "permissions": [
             "invoke"
           ],
-          "required": true
+          "required": false
         },
         {
-          "justification": "Reads the area on your profile and what you said you want to buy or sell, to suggest where to search and what to look for. They are only hints: you can search anywhere for anything.",
+          "justification": "Reads the area and what you want to buy on your profile, to suggest where to search and what to look for. They are only hints: you can search anywhere for anything.",
           "object": "service:me",
-          "options": "profile=location&intents=buy,sell",
+          "options": "profile=location&intents=buy",
           "permissions": [
             "read"
           ],
