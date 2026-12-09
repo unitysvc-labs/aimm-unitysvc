@@ -3,7 +3,7 @@
 # commit there is used instead; delete that line once the version here is on PyPI.
 aimm-core==0.1.2
 aimm-webui==0.1.2
-aimm-configure==0.1.2
+aimm-configure==0.1.3
 aimm-mcp==0.1.1
 aimm-browser==0.1.1
 aimm-ebay==0.1.1
