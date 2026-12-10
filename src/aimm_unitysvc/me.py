@@ -55,7 +55,9 @@ def _section_data(section: Any) -> Dict[str, Any]:
 
 
 def location_hint(data: Any) -> str:
-    """The place of a profile's ``location``: its free text, else the parts that are given."""
+    """The place of a profile's ``location``: its text, else the parts that are given."""
+    if isinstance(data, str):
+        return _line(data, MAX_LOCATION)
     values = _section_data(data)
     text = _line(values.get("text"), MAX_LOCATION)
     if text:
@@ -78,9 +80,13 @@ def _intents(base_url: str, api_key: str) -> List[str]:
     answer = _get(base_url, f"intents/{INTENT_CATEGORY}", api_key)
     intents = answer.get("intents") if isinstance(answer, dict) else None
     items = intents.get(INTENT_CATEGORY) if isinstance(intents, dict) else None
+    # a category is one {text, public} item (gateway #118); a list of them and a bare string
+    # are read too
+    if isinstance(items, (dict, str)):
+        items = [items]
     if not isinstance(items, list):
         return []
-    texts = (_line(i.get("text"), MAX_INTENT) for i in items if isinstance(i, dict))
+    texts = (_line(i.get("text") if isinstance(i, dict) else i, MAX_INTENT) for i in items)
     return [t for t in texts if t][:MAX_INTENTS]
 
 

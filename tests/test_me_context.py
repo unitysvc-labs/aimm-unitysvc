@@ -71,6 +71,17 @@ def test_the_location_and_the_intents_become_hints(served: Any) -> None:
     assert '"a used road bike under $300"' in text and '"a standing desk"' in text
 
 
+def test_the_gateways_shapes_are_read(served: Any) -> None:
+    # what the me service answers today: a plain-text location, and a category that is one item
+    served(
+        profile={"location": "Houston, TX"},
+        intents={"buy": {"public": False, "text": "A tabletop fish tank under $100."}},
+    )
+    text = me.profile_context(KEY, GATEWAY)
+    assert text is not None
+    assert '"Houston, TX"' in text and '"A tabletop fish tank under $100."' in text
+
+
 def test_the_structured_location_is_written_out(served: Any) -> None:
     served(
         profile={
