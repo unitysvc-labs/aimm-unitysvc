@@ -33,7 +33,7 @@ You have a private **Support** room with the seller. Open it with **Contact Sell
 
 - Your settings are in `aimm.toml`. `config.toml` under it has the UnitySVC sections and cannot be edited; to change one, repeat its header in `aimm.toml` with the new option.
 - Your settings, history and logins are kept in the `aimm-unitysvc` folder of your home.
-- Finish a Facebook CAPTCHA or code on the web UI's **Browser** page.
+- Facebook is searched only when you give its username, password and search city when you enroll. Then aimm opens its browser, and you finish a Facebook CAPTCHA or code on the web UI's **Browser** page. Without those three the browser is never opened, and the Browser page stays black.
 - Facebook's terms govern your account and what you do with it. This service is not endorsed by or affiliated with Meta.
 
 ## Documentation
