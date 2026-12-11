@@ -37,10 +37,10 @@ UNITYSVC = """\
 [email.unitysvc]
 """
 
+# the eBay and Facebook plugins read EBAY_APP_ID, EBAY_CERT_ID, FACEBOOK_USERNAME and
+# FACEBOOK_PASSWORD themselves, so a section needs no values
 EBAY = """\
 [marketplace.ebay]
-app_id = "${EBAY_APP_ID}"
-cert_id = "${EBAY_CERT_ID}"
 """
 
 YOURS = """\
@@ -74,12 +74,6 @@ def _ebay_ready(environ: Mapping[str, str]) -> bool:
     return bool(environ.get("EBAY_APP_ID") and environ.get("EBAY_CERT_ID"))
 
 
-def _facebook_ready(environ: Mapping[str, str]) -> bool:
-    # a login is optional (aimm-facebook 0.1.3): without one the user logs in by hand, in the
-    # browser, so a given username or password is what asks for the section
-    return bool(environ.get("FACEBOOK_USERNAME") or environ.get("FACEBOOK_PASSWORD"))
-
-
 def _facebook_section(city: str | None) -> str:
     # the place to search is each item's (aimm asks for one per item), so it is not required here;
     # a TOML basic string is written as a JSON string is
@@ -91,7 +85,9 @@ def base_config(environ: Mapping[str, str], facebook: bool) -> str:
     parts = [f"{MANAGED}\n", UNITYSVC]
     if _ebay_ready(environ):
         parts.append(EBAY)
-    if facebook and _facebook_ready(environ):
+    # a login is optional (aimm-facebook 0.1.3): without one the user logs in by hand, in the
+    # browser, so Facebook is searched whenever the plugin is installed
+    if facebook:
         parts.append(_facebook_section(environ.get("FACEBOOK_SEARCH_CITY")))
     return "\n".join(parts)
 
@@ -102,18 +98,10 @@ def user_config(environ: Mapping[str, str], facebook: bool) -> str:
     if not _ebay_ready(environ):
         parts.append(
             commented(
-                EBAY,
+                EBAY + 'app_id = "..."\ncert_id = "..."\n',
                 "eBay: uncomment and write your keys here (or set EBAY_APP_ID and EBAY_CERT_ID)",
             )
         )
-    if facebook and not _facebook_ready(environ):
-        why = (
-            "Facebook Marketplace: uncomment it, and set search_city here or in each item (the code\n"
-            "# after /marketplace/ in a Marketplace URL). Give FACEBOOK_USERNAME and FACEBOOK_PASSWORD to have\n"
-            "# aimm enter them; without them you log in yourself, on the web UI's Browser page"
-        )
-        city = environ.get("FACEBOOK_SEARCH_CITY") or "houston"
-        parts.append(commented(_facebook_section(city), why))
     parts.append(ITEM)
     return "\n".join(parts)
 
