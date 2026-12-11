@@ -255,7 +255,7 @@
           "required": true
         }
       ],
-      "description": "The same private aimm instance on the medium size (four cores, 8 GiB) for a heavy browser session, many searches or Facebook Marketplace; it reads and writes the same aimm-unitysvc folder of your home.",
+      "description": "The same private aimm instance on the small-2x size (two cores, 4 GiB) for a heavy browser session, many searches or Facebook Marketplace; it reads and writes the same aimm-unitysvc folder of your home.",
       "entries": [
         {
           "auth": "app",
@@ -347,7 +347,7 @@
           ]
         }
       },
-      "resources": "medium:resumable",
+      "resources": "small-2x:resumable",
       "type": "enrollable",
       "volumes": {
         "data": {

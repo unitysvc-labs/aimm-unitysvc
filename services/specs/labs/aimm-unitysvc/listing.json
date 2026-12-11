@@ -15,17 +15,37 @@
     }
   },
   "list_price": {
-    "description": "$15 / month | For a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching",
-    "prices": [
-      {
-        "type": "base_cost"
+    "channels": {
+      "base": {
+        "description": "$15 / month | For a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching",
+        "prices": [
+          {
+            "type": "base_cost"
+          },
+          {
+            "price": "2.00",
+            "type": "one_month"
+          }
+        ],
+        "type": "add"
       },
-      {
-        "price": "2.00",
-        "type": "one_month"
+      "pro": {
+        "description": "$30 / month | For a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching",
+        "prices": [
+          {
+            "type": "base_cost"
+          },
+          {
+            "price": "4.00",
+            "type": "one_month"
+          }
+        ],
+        "type": "add"
       }
-    ],
-    "type": "add"
+    },
+    "default": "base",
+    "description": "$15 / month on the base channel, $30 / month on the pro channel | For a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching",
+    "type": "channel"
   },
   "name": "labs/aimm-unitysvc",
   "service_options": {
