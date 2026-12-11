@@ -2,8 +2,8 @@
 #
 # Keep this file next to a `.env` file (copy .env.example and fill it in), then run
 #   docker compose up -d
-# and open http://localhost:8467 (AIMM_WEBUI_USERNAME and AIMM_WEBUI_PASSWORD of .env; without a
-# password, admin and the one in ./data/webui-password).
+# and open http://localhost:8467 (FACEBOOK_USERNAME and FACEBOOK_PASSWORD of .env; without them,
+# admin and the password in ./data/webui-password).
 # Settings and secrets go in .env, so this file needs no edits. Guide: README.md
 
 name: aimm-unitysvc
