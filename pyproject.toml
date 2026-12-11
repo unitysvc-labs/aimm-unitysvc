@@ -1,6 +1,6 @@
 [project]
 name = "aimm-unitysvc"
-version = "0.1.6"
+version = "0.1.7"
 description = "UnitySVC AI, notifications and email for AI Marketplace Monitor"
 readme = "README.md"
 authors = [{ name = "Bo Peng", email = "ben.bob@gmail.com" }]
