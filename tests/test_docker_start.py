@@ -28,6 +28,32 @@ def test_given_values_are_kept() -> None:
     assert {name: got.get(name) for name in OPTIONAL} == given
 
 
+LOGIN = {"FACEBOOK_USERNAME": "me@example.com", "FACEBOOK_PASSWORD": "secret"}
+WEBUI = ("AIMM_WEBUI_USERNAME", "AIMM_WEBUI_PASSWORD")
+
+
+def test_the_facebook_login_is_the_web_ui_sign_in() -> None:
+    got = variables_after_start(LOGIN)
+    assert (got["AIMM_WEBUI_USERNAME"], got["AIMM_WEBUI_PASSWORD"]) == tuple(LOGIN.values())
+
+
+def test_web_ui_variables_are_not_taken() -> None:
+    given = {"AIMM_WEBUI_USERNAME": "someone", "AIMM_WEBUI_PASSWORD": "else"}
+    assert not set(WEBUI) & set(variables_after_start(given))
+    # a login overrides them
+    got = variables_after_start({**given, **LOGIN})
+    assert got["AIMM_WEBUI_USERNAME"] == "me@example.com"
+
+
+def test_half_a_login_leaves_the_web_ui_defaults() -> None:
+    for half in (
+        {"FACEBOOK_USERNAME": "u"},
+        {"FACEBOOK_PASSWORD": "p"},
+        dict.fromkeys(OPTIONAL, "none"),
+    ):
+        assert not set(WEBUI) & set(variables_after_start(half))
+
+
 WRAPPER = SCRIPT.with_name("aimm-wrapper.sh")
 
 

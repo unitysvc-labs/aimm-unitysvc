@@ -25,8 +25,8 @@ cp .env.example .env && chmod 600 .env   # then edit .env
 docker compose up -d
 ```
 
-Open <http://localhost:8467> and sign in with `AIMM_WEBUI_USERNAME` and `AIMM_WEBUI_PASSWORD`.
-Without a password, sign in as `admin` with the one generated in `data/webui-password`.
+Open <http://localhost:8467> and sign in with `FACEBOOK_USERNAME` and `FACEBOOK_PASSWORD`.
+Without them, sign in as `admin` with the password generated in `data/webui-password`.
 Add what to look for in the web UI, or with the configure chat:
 
 ```bash
@@ -58,7 +58,7 @@ One container per user, each with that user's own settings:
 | --- | --- |
 | Port | `8467` (HTTP; put TLS in front, and keep the `Host` header) |
 | Storage | a persistent volume at `/data`, or the config and history are lost at a restart |
-| `AIMM_WEBUI_USERNAME`, `AIMM_WEBUI_PASSWORD` | the user's choice; set the password, as a user cannot read the generated one |
+| `FACEBOOK_USERNAME`, `FACEBOOK_PASSWORD` | the user's Facebook login, which is also the web UI's sign-in; without both, `admin` and the password generated into `/data/webui-password` (a user cannot read it) |
 | `UNITYSVC_API_KEY` | the user's customer API key: AI and notifications are made for and billed to that account |
 | `UNITYSVC_API_BASE_URL`, `UNITYSVC_API_URL` | only for another gateway and control-plane API (e.g. staging) |
 

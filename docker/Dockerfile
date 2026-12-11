@@ -10,12 +10,13 @@
 # can install more plugins) and the data folder, /data. See entrypoint.sh.
 #
 # Set when the container starts, never in the image:
-#   AIMM_WEBUI_USERNAME, AIMM_WEBUI_PASSWORD   the web UI's sign-in (default: admin, and a
-#                                              password generated into /data/webui-password)
-#   UNITYSVC_API_KEY                           the user's UnitySVC customer key
+#   FACEBOOK_USERNAME, FACEBOOK_PASSWORD   the Facebook login, which is also the web UI's sign-in
+#                                          (without one: admin, and a password generated into
+#                                          /data/webui-password)
+#   UNITYSVC_API_KEY                       the user's UnitySVC customer key
 #
 #   docker run -d -p 8467:8467 -v aimm-data:/data --shm-size 1g \
-#     -e AIMM_WEBUI_USERNAME -e AIMM_WEBUI_PASSWORD -e UNITYSVC_API_KEY \
+#     -e FACEBOOK_USERNAME -e FACEBOOK_PASSWORD -e UNITYSVC_API_KEY \
 #     ghcr.io/unitysvc-labs/aimm-unitysvc
 
 FROM scratch AS sources
