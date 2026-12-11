@@ -108,7 +108,6 @@
           "EBAY_APP_ID": "${ secrets.EBAY_APP_ID }",
           "EBAY_CERT_ID": "${ secrets.EBAY_CERT_ID }",
           "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
-          "FACEBOOK_SEARCH_CITY": "{{ params.FACEBOOK_SEARCH_CITY }}",
           "FACEBOOK_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "TZ": "{{ params.TIMEZONE }}",
           "UNITYSVC_API_KEY": "{{ enrollment.apikey }}"
@@ -125,13 +124,6 @@
               "title": "Facebook password (optional)",
               "type": "string",
               "writeOnly": true
-            },
-            "FACEBOOK_SEARCH_CITY": {
-              "default": "none",
-              "description": "Optional, to search Facebook Marketplace with the login above: the code after /marketplace/ in your city's Marketplace URL, for example houston. Facebook is searched only when the username, password and city are all given. Leave it as none to skip.",
-              "minLength": 2,
-              "title": "Facebook search city (optional)",
-              "type": "string"
             },
             "FACEBOOK_USERNAME": {
               "default": "none",
@@ -173,7 +165,6 @@
         },
         "testing_defaults": {
           "FACEBOOK_PASSWORD": "none",
-          "FACEBOOK_SEARCH_CITY": "none",
           "FACEBOOK_USERNAME": "none",
           "TIMEZONE": "America/Chicago",
           "WEBUI_PASSWORD": "unitysvc-ops-test-password-0001",
@@ -185,7 +176,6 @@
             "WEBUI_PASSWORD",
             "FACEBOOK_USERNAME",
             "FACEBOOK_PASSWORD",
-            "FACEBOOK_SEARCH_CITY",
             "TIMEZONE",
             "*"
           ]
@@ -284,7 +274,6 @@
           "EBAY_APP_ID": "${ secrets.EBAY_APP_ID }",
           "EBAY_CERT_ID": "${ secrets.EBAY_CERT_ID }",
           "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
-          "FACEBOOK_SEARCH_CITY": "{{ params.FACEBOOK_SEARCH_CITY }}",
           "FACEBOOK_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "TZ": "{{ params.TIMEZONE }}",
           "UNITYSVC_API_KEY": "{{ enrollment.apikey }}"
@@ -301,13 +290,6 @@
               "title": "Facebook password (optional)",
               "type": "string",
               "writeOnly": true
-            },
-            "FACEBOOK_SEARCH_CITY": {
-              "default": "none",
-              "description": "Optional, to search Facebook Marketplace with the login above: the code after /marketplace/ in your city's Marketplace URL, for example houston. Facebook is searched only when the username, password and city are all given. Leave it as none to skip.",
-              "minLength": 2,
-              "title": "Facebook search city (optional)",
-              "type": "string"
             },
             "FACEBOOK_USERNAME": {
               "default": "none",
@@ -349,7 +331,6 @@
         },
         "testing_defaults": {
           "FACEBOOK_PASSWORD": "none",
-          "FACEBOOK_SEARCH_CITY": "none",
           "FACEBOOK_USERNAME": "none",
           "TIMEZONE": "America/Chicago",
           "WEBUI_PASSWORD": "unitysvc-ops-test-password-0001",
@@ -361,7 +342,6 @@
             "WEBUI_PASSWORD",
             "FACEBOOK_USERNAME",
             "FACEBOOK_PASSWORD",
-            "FACEBOOK_SEARCH_CITY",
             "TIMEZONE",
             "*"
           ]

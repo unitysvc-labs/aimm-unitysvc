@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Dict
 
 SCRIPT = Path(__file__).resolve().parents[1] / "docker" / "aimm-start.sh"
-OPTIONAL = ("EBAY_APP_ID", "EBAY_CERT_ID", "FACEBOOK_SEARCH_CITY", "FACEBOOK_USERNAME", "FACEBOOK_PASSWORD")
+OPTIONAL = ("EBAY_APP_ID", "EBAY_CERT_ID", "FACEBOOK_USERNAME", "FACEBOOK_PASSWORD")
 
 
 def variables_after_start(environ: Dict[str, str]) -> Dict[str, str]:

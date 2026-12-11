@@ -55,8 +55,15 @@ def test_marketplaces_whose_settings_are_given() -> None:
     assert marketplaces["ebay"]["cert_id"] == "${EBAY_CERT_ID}"
 
 
-def test_facebook_needs_its_login_too() -> None:
-    # aimm rejects the whole config for a Facebook section without a login
+def test_a_facebook_login_is_enough() -> None:
+    # the place to search is each item's, and without a login the user logs in by hand
+    for login in ({"FACEBOOK_USERNAME": "u"}, {"FACEBOOK_PASSWORD": "p"}):
+        assert base(login)["marketplace"] == {"facebook": {}}
+    assert base({**FACEBOOK, "FACEBOOK_SEARCH_CITY": ""})["marketplace"] == {"facebook": {}}
+
+
+def test_no_login_and_no_section() -> None:
+    # a city alone does not ask for Facebook: the user adds the section (see aimm.toml)
     assert "marketplace" not in base({"FACEBOOK_SEARCH_CITY": "austin"})
 
 

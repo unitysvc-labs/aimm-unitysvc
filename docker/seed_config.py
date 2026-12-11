@@ -75,14 +75,15 @@ def _ebay_ready(environ: Mapping[str, str]) -> bool:
 
 
 def _facebook_ready(environ: Mapping[str, str]) -> bool:
-    # aimm rejects the whole config if the section has no login
-    names = ("FACEBOOK_SEARCH_CITY", "FACEBOOK_USERNAME", "FACEBOOK_PASSWORD")
-    return all(environ.get(name) for name in names)
+    # a login is optional (aimm-facebook 0.1.3): without one the user logs in by hand, in the
+    # browser, so a given username or password is what asks for the section
+    return bool(environ.get("FACEBOOK_USERNAME") or environ.get("FACEBOOK_PASSWORD"))
 
 
-def _facebook_section(city: str) -> str:
+def _facebook_section(city: str | None) -> str:
+    # the place to search is each item's (aimm asks for one per item), so it is not required here;
     # a TOML basic string is written as a JSON string is
-    return f"[marketplace.facebook]\nsearch_city = {json.dumps(city)}\n"
+    return "[marketplace.facebook]\n" + (f"search_city = {json.dumps(city)}\n" if city else "")
 
 
 def base_config(environ: Mapping[str, str], facebook: bool) -> str:
@@ -91,7 +92,7 @@ def base_config(environ: Mapping[str, str], facebook: bool) -> str:
     if _ebay_ready(environ):
         parts.append(EBAY)
     if facebook and _facebook_ready(environ):
-        parts.append(_facebook_section(environ["FACEBOOK_SEARCH_CITY"]))
+        parts.append(_facebook_section(environ.get("FACEBOOK_SEARCH_CITY")))
     return "\n".join(parts)
 
 
@@ -107,8 +108,9 @@ def user_config(environ: Mapping[str, str], facebook: bool) -> str:
         )
     if facebook and not _facebook_ready(environ):
         why = (
-            "Facebook Marketplace: uncomment, set search_city (the code after /marketplace/ in\n"
-            "# its URL), and set FACEBOOK_USERNAME and FACEBOOK_PASSWORD or add username and password"
+            "Facebook Marketplace: uncomment it, and set search_city here or in each item (the code\n"
+            "# after /marketplace/ in a Marketplace URL). Give FACEBOOK_USERNAME and FACEBOOK_PASSWORD to have\n"
+            "# aimm enter them; without them you log in yourself, on the web UI's Browser page"
         )
         city = environ.get("FACEBOOK_SEARCH_CITY") or "houston"
         parts.append(commented(_facebook_section(city), why))
