@@ -3,7 +3,7 @@
     "marketplace-monitoring | Searches marketplaces on a schedule for the items you describe, has an AI rate each new listing against your description, and notifies you of the good ones."
   ],
   "currency": "USD",
-  "description": "UnitySVC runs AI Marketplace Monitor (aimm) in a separate container for each enrollment, with its own HTTPS address. You describe what you are looking for; aimm searches on a schedule, an AI rates each new listing against your description, and you are notified of the good matches. The rating uses the AI you chose on your UnitySVC profile (the platform's balanced model by default, or your own provider key) and the alerts go to your UnitySVC notifications, billed to your account through an API key the platform creates for your instance with the access you approve.\n\nEnroll in the base channel (a small instance) or the pro channel (a larger one for a heavy browser session or many searches), approve the access it asks for, keep or replace the generated web UI password, open the instance address and add what to look for in the web UI or its configure chat. Facebook Marketplace needs your own Facebook account, and Facebook's terms govern what you do with it. Your searches, settings and history are kept in the aimm-unitysvc folder of your home. You have a private support room with the seller: open it with Contact Seller, before or after you enroll. See How to use this service for setup and limitations.\n\n$15 a month for a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching. The AI requests and notifications it makes are billed separately.\n\nThis app is intended for personal (non-commercial) use and allows a minimum of 30 minutes between scheduled searches.",
+  "description": "UnitySVC runs AI Marketplace Monitor (aimm) in a separate container for each enrollment, with its own HTTPS address. You describe what you are looking for; aimm searches on a schedule, an AI rates each new listing against your description, and you are notified of the good matches. The rating uses the AI you chose on your UnitySVC profile (the platform's balanced model by default, or your own provider key) and the alerts go to your UnitySVC notifications, billed to your account through an API key the platform creates for your instance with the access you approve.\n\nEnroll in the base channel (a small instance) or the pro channel (a larger one for a heavy browser session or many searches), approve the access it asks for, give your Facebook username and password, open the instance address and sign in with them, and add what to look for in the web UI or its configure chat. The same Facebook account is the instance's sign-in and the login for Facebook Marketplace (you still solve any CAPTCHA yourself in the web UI's Browser page), and Facebook's terms govern what you do with it. Your searches, settings and history are kept in the aimm-unitysvc folder of your home. You have a private support room with the seller: open it with Contact Seller, before or after you enroll. See How to use this service for setup and limitations.\n\n$15 a month for a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching. The AI requests and notifications it makes are billed separately.\n\nThis app is intended for personal (non-commercial) use and allows a minimum of 30 minutes between scheduled searches.",
   "details": {
     "features": [
       "AI ratings of every new listing against your own description",
@@ -53,6 +53,7 @@
           "required": true
         },
         {
+          "default": true,
           "justification": "Sends you alerts about good listings where you chose on your profile.",
           "object": "service:notify",
           "permissions": [
@@ -61,6 +62,7 @@
           "required": false
         },
         {
+          "default": true,
           "justification": "Emails you alerts with photos at your account's address.",
           "object": "service:email",
           "permissions": [
@@ -103,8 +105,8 @@
         "aimm": {
           "AIMM_EBAY_MIN_SEARCH_INTERVAL": "30m",
           "AIMM_FACEBOOK_MIN_SEARCH_INTERVAL": "30m",
-          "AIMM_WEBUI_PASSWORD": "{{ params.WEBUI_PASSWORD }}",
-          "AIMM_WEBUI_USERNAME": "{{ params.WEBUI_USERNAME }}",
+          "AIMM_WEBUI_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
+          "AIMM_WEBUI_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "EBAY_APP_ID": "${ secrets.EBAY_APP_ID }",
           "EBAY_CERT_ID": "${ secrets.EBAY_CERT_ID }",
           "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
@@ -117,19 +119,17 @@
         "schema": {
           "properties": {
             "FACEBOOK_PASSWORD": {
-              "default": "none",
-              "description": "Optional, to help aimm log in to Facebook: the password of your Facebook account. It is not your sign-in to aimm. Leave it as none to skip.",
+              "description": "The password of your Facebook account. It is also the password of your instance's web UI, and cannot be shown again. If Facebook asks for a CAPTCHA or a code, you finish it yourself in the web UI's Browser page.",
               "format": "password",
               "minLength": 4,
-              "title": "Facebook password (optional)",
+              "title": "Facebook password",
               "type": "string",
               "writeOnly": true
             },
             "FACEBOOK_USERNAME": {
-              "default": "none",
-              "description": "Optional, to help aimm log in to Facebook: the email or phone number of your Facebook account. It is not your sign-in to aimm. Leave it as none to skip.",
+              "description": "The email or phone number of your Facebook account. aimm uses this account to sign in to Facebook, and the same username and password sign you in to your instance's web UI, so keep them. Facebook may still ask for a CAPTCHA or a code, which you finish yourself in the web UI's Browser page.",
               "minLength": 4,
-              "title": "Facebook username (optional)",
+              "title": "Facebook username",
               "type": "string"
             },
             "TIMEZONE": {
@@ -138,42 +138,22 @@
               "minLength": 1,
               "title": "Time zone",
               "type": "string"
-            },
-            "WEBUI_PASSWORD": {
-              "default": "{{ token_urlsafe(18) }}",
-              "description": "Generated for this enrollment; keep it or enter your own (at least 12 characters). Save it now: the platform keeps it as a secret and does not show it again.",
-              "format": "password",
-              "minLength": 12,
-              "title": "Web UI password",
-              "type": "string",
-              "writeOnly": true
-            },
-            "WEBUI_USERNAME": {
-              "default": "admin",
-              "description": "The name you sign in to the web UI with.",
-              "minLength": 1,
-              "title": "Web UI username",
-              "type": "string"
             }
           },
           "required": [
-            "WEBUI_PASSWORD",
-            "WEBUI_USERNAME",
+            "FACEBOOK_USERNAME",
+            "FACEBOOK_PASSWORD",
             "TIMEZONE"
           ],
           "type": "object"
         },
         "testing_defaults": {
-          "FACEBOOK_PASSWORD": "none",
-          "FACEBOOK_USERNAME": "none",
-          "TIMEZONE": "America/Chicago",
-          "WEBUI_PASSWORD": "unitysvc-ops-test-password-0001",
-          "WEBUI_USERNAME": "admin"
+          "FACEBOOK_PASSWORD": "unitysvc-ops-test-password-0001",
+          "FACEBOOK_USERNAME": "ops-test@example.com",
+          "TIMEZONE": "America/Chicago"
         },
         "ui_schema": {
           "ui:order": [
-            "WEBUI_USERNAME",
-            "WEBUI_PASSWORD",
             "FACEBOOK_USERNAME",
             "FACEBOOK_PASSWORD",
             "TIMEZONE",
@@ -219,6 +199,7 @@
           "required": true
         },
         {
+          "default": true,
           "justification": "Sends you alerts about good listings where you chose on your profile.",
           "object": "service:notify",
           "permissions": [
@@ -227,6 +208,7 @@
           "required": false
         },
         {
+          "default": true,
           "justification": "Emails you alerts with photos at your account's address.",
           "object": "service:email",
           "permissions": [
@@ -269,8 +251,8 @@
         "aimm": {
           "AIMM_EBAY_MIN_SEARCH_INTERVAL": "30m",
           "AIMM_FACEBOOK_MIN_SEARCH_INTERVAL": "30m",
-          "AIMM_WEBUI_PASSWORD": "{{ params.WEBUI_PASSWORD }}",
-          "AIMM_WEBUI_USERNAME": "{{ params.WEBUI_USERNAME }}",
+          "AIMM_WEBUI_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
+          "AIMM_WEBUI_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "EBAY_APP_ID": "${ secrets.EBAY_APP_ID }",
           "EBAY_CERT_ID": "${ secrets.EBAY_CERT_ID }",
           "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
@@ -283,19 +265,17 @@
         "schema": {
           "properties": {
             "FACEBOOK_PASSWORD": {
-              "default": "none",
-              "description": "Optional, to help aimm log in to Facebook: the password of your Facebook account. It is not your sign-in to aimm. Leave it as none to skip.",
+              "description": "The password of your Facebook account. It is also the password of your instance's web UI, and cannot be shown again. If Facebook asks for a CAPTCHA or a code, you finish it yourself in the web UI's Browser page.",
               "format": "password",
               "minLength": 4,
-              "title": "Facebook password (optional)",
+              "title": "Facebook password",
               "type": "string",
               "writeOnly": true
             },
             "FACEBOOK_USERNAME": {
-              "default": "none",
-              "description": "Optional, to help aimm log in to Facebook: the email or phone number of your Facebook account. It is not your sign-in to aimm. Leave it as none to skip.",
+              "description": "The email or phone number of your Facebook account. aimm uses this account to sign in to Facebook, and the same username and password sign you in to your instance's web UI, so keep them. Facebook may still ask for a CAPTCHA or a code, which you finish yourself in the web UI's Browser page.",
               "minLength": 4,
-              "title": "Facebook username (optional)",
+              "title": "Facebook username",
               "type": "string"
             },
             "TIMEZONE": {
@@ -304,42 +284,22 @@
               "minLength": 1,
               "title": "Time zone",
               "type": "string"
-            },
-            "WEBUI_PASSWORD": {
-              "default": "{{ token_urlsafe(18) }}",
-              "description": "Generated for this enrollment; keep it or enter your own (at least 12 characters). Save it now: the platform keeps it as a secret and does not show it again.",
-              "format": "password",
-              "minLength": 12,
-              "title": "Web UI password",
-              "type": "string",
-              "writeOnly": true
-            },
-            "WEBUI_USERNAME": {
-              "default": "admin",
-              "description": "The name you sign in to the web UI with.",
-              "minLength": 1,
-              "title": "Web UI username",
-              "type": "string"
             }
           },
           "required": [
-            "WEBUI_PASSWORD",
-            "WEBUI_USERNAME",
+            "FACEBOOK_USERNAME",
+            "FACEBOOK_PASSWORD",
             "TIMEZONE"
           ],
           "type": "object"
         },
         "testing_defaults": {
-          "FACEBOOK_PASSWORD": "none",
-          "FACEBOOK_USERNAME": "none",
-          "TIMEZONE": "America/Chicago",
-          "WEBUI_PASSWORD": "unitysvc-ops-test-password-0001",
-          "WEBUI_USERNAME": "admin"
+          "FACEBOOK_PASSWORD": "unitysvc-ops-test-password-0001",
+          "FACEBOOK_USERNAME": "ops-test@example.com",
+          "TIMEZONE": "America/Chicago"
         },
         "ui_schema": {
           "ui:order": [
-            "WEBUI_USERNAME",
-            "WEBUI_PASSWORD",
             "FACEBOOK_USERNAME",
             "FACEBOOK_PASSWORD",
             "TIMEZONE",
