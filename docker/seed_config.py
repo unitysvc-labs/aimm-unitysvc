@@ -1,10 +1,12 @@
 """Write the configuration of the container, in /data: aimm set up for UnitySVC.
 
-- ``config.toml``: the UnitySVC sections, and the marketplaces the environment sets up. The
-  image writes it at every start and makes it read-only.
-- ``aimm.toml``: the user's own file, laid over it (``aimm --config``), written once. The web
-  UI and the configure chat edit it, and aimm keeps the account ``aimm``'s database, log and
-  Facebook login under that name.
+- ``config.toml``: the UnitySVC sections. The image writes it at every start and makes it
+  read-only.
+- ``aimm.toml``: the user's own file, laid over it (``aimm --config``), written once. It starts
+  with the eBay and Facebook Marketplace sections, empty: the plugins read EBAY_APP_ID,
+  EBAY_CERT_ID, FACEBOOK_USERNAME and FACEBOOK_PASSWORD from the environment, and a user who
+  does not use one deletes its section. The web UI and the configure chat edit it, and aimm
+  keeps the account ``aimm``'s database, log and Facebook login under that name.
 
 A ``config.toml`` of an earlier image was the user's file: it becomes ``aimm.toml``.
 """
@@ -37,12 +39,6 @@ UNITYSVC = """\
 [email.unitysvc]
 """
 
-EBAY = """\
-[marketplace.ebay]
-app_id = "${EBAY_APP_ID}"
-cert_id = "${EBAY_CERT_ID}"
-"""
-
 YOURS = """\
 # Your settings: what to look for, and whatever you add or change. This file is laid over
 # config.toml, which has the UnitySVC sections and cannot be edited.
@@ -54,6 +50,14 @@ YOURS = """\
 # digest_at = "08:00"   # or: the daily digest by email
 # [ai.unitysvc]
 # model = "balanced"    # a UnitySVC tier instead of your profile's AI
+"""
+
+MARKETPLACES = """\
+# The marketplaces to search. aimm reads the eBay keys (EBAY_APP_ID, EBAY_CERT_ID) and the
+# Facebook login (FACEBOOK_USERNAME, FACEBOOK_PASSWORD) from the environment; delete the
+# section of one you do not use. Without a Facebook login you log in yourself, on the web UI's
+# Browser page.
+[marketplace.ebay]
 """
 
 ITEM = """\
@@ -70,50 +74,20 @@ def commented(block: str, why: str) -> str:
     return "\n".join([f"# {why}", *lines]) + "\n"
 
 
-def _ebay_ready(environ: Mapping[str, str]) -> bool:
-    return bool(environ.get("EBAY_APP_ID") and environ.get("EBAY_CERT_ID"))
-
-
-def _facebook_ready(environ: Mapping[str, str]) -> bool:
-    # a login is optional (aimm-facebook 0.1.3): without one the user logs in by hand, in the
-    # browser, so a given username or password is what asks for the section
-    return bool(environ.get("FACEBOOK_USERNAME") or environ.get("FACEBOOK_PASSWORD"))
-
-
-def _facebook_section(city: str | None) -> str:
-    # the place to search is each item's (aimm asks for one per item), so it is not required here;
-    # a TOML basic string is written as a JSON string is
-    return "[marketplace.facebook]\n" + (f"search_city = {json.dumps(city)}\n" if city else "")
-
-
-def base_config(environ: Mapping[str, str], facebook: bool) -> str:
-    """config.toml: the UnitySVC sections, and the marketplaces whose settings are given."""
-    parts = [f"{MANAGED}\n", UNITYSVC]
-    if _ebay_ready(environ):
-        parts.append(EBAY)
-    if facebook and _facebook_ready(environ):
-        parts.append(_facebook_section(environ.get("FACEBOOK_SEARCH_CITY")))
-    return "\n".join(parts)
+def base_config() -> str:
+    """config.toml: the UnitySVC sections."""
+    return "\n".join([f"{MANAGED}\n", UNITYSVC])
 
 
 def user_config(environ: Mapping[str, str], facebook: bool) -> str:
-    """The first aimm.toml: comments only, with how to add what config.toml does not have."""
-    parts = [YOURS]
-    if not _ebay_ready(environ):
+    """The first aimm.toml: the marketplaces, empty, and how to say what to look for."""
+    parts = [YOURS, MARKETPLACES]
+    if facebook:
+        city = environ.get("FACEBOOK_SEARCH_CITY")
+        # a TOML basic string is written as a JSON string is
         parts.append(
-            commented(
-                EBAY,
-                "eBay: uncomment and write your keys here (or set EBAY_APP_ID and EBAY_CERT_ID)",
-            )
+            "[marketplace.facebook]\n" + (f"search_city = {json.dumps(city)}\n" if city else "")
         )
-    if facebook and not _facebook_ready(environ):
-        why = (
-            "Facebook Marketplace: uncomment it, and set search_city here or in each item (the code\n"
-            "# after /marketplace/ in a Marketplace URL). Give FACEBOOK_USERNAME and FACEBOOK_PASSWORD to have\n"
-            "# aimm enter them; without them you log in yourself, on the web UI's Browser page"
-        )
-        city = environ.get("FACEBOOK_SEARCH_CITY") or "houston"
-        parts.append(commented(_facebook_section(city), why))
     parts.append(ITEM)
     return "\n".join(parts)
 
@@ -151,7 +125,7 @@ def _write(path: Path, text: str, mode: int) -> None:
 
 def write_configs(home: Path, environ: Mapping[str, str], facebook: bool) -> None:
     base_path, mine = home / BASE, home / MINE
-    base = base_config(environ, facebook)
+    base = base_config()
     if not mine.exists():
         old = base_path.read_text(encoding="utf-8") if base_path.exists() else ""
         if old and not old.startswith(MANAGED):
