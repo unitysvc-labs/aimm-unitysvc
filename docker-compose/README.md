@@ -35,11 +35,12 @@ docker compose exec aimm aimm configure
 
 The configuration is two files in `data/`:
 
-- `config.toml`: UnitySVC as the AI, the notification channel and the email, eBay if its keys are
-  set, and Facebook Marketplace. aimm reads the eBay keys and the Facebook login from the
-  environment; without a Facebook login you log in yourself, on the web UI's Browser page. The container writes it at
-  every start, and it is read-only.
-- `aimm.toml`: your settings, laid over it. The web UI and the configure chat edit this one, and
+- `config.toml`: UnitySVC as the AI, the notification channel and the email. The container writes
+  it at every start, and it is read-only.
+- `aimm.toml`: your settings, laid over it. It starts with empty eBay and Facebook Marketplace
+  sections: aimm reads the eBay keys and the Facebook login from the environment, so delete the
+  section of a marketplace you do not use. Without a Facebook login you log in yourself, on the
+  web UI's Browser page. The web UI and the configure chat edit this one, and
   `aimm` commands in the container use it. To change a section of `config.toml`, repeat its header
   here with the new option, such as `enabled = false`.
 

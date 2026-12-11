@@ -22,7 +22,8 @@ seed_config = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(seed_config)
 
 EBAY = {"EBAY_APP_ID": "a", "EBAY_CERT_ID": "c"}
-FACEBOOK = {"FACEBOOK_SEARCH_CITY": "austin", "FACEBOOK_USERNAME": "u", "FACEBOOK_PASSWORD": "p"}
+FACEBOOK_LOGIN = {"FACEBOOK_USERNAME": "u", "FACEBOOK_PASSWORD": "p"}
+FACEBOOK = {"FACEBOOK_SEARCH_CITY": "austin", **FACEBOOK_LOGIN}
 UNITYSVC = {"ai", "notification", "email"}
 
 # as 0.1.1 wrote it, and a user filled it in
@@ -39,50 +40,49 @@ search_phrases = "road bike"
 """
 
 
-def base(environ: Dict[str, str], facebook: bool = True) -> Dict[str, Any]:
-    return tomllib.loads(seed_config.base_config(environ, facebook))
+def base() -> Dict[str, Any]:
+    return tomllib.loads(seed_config.base_config())
 
 
-def test_without_facebook_or_keys_the_base_has_only_unitysvc() -> None:
-    assert set(base({}, facebook=False)) == UNITYSVC
+def mine(environ: Dict[str, str], facebook: bool = True) -> Dict[str, Any]:
+    return tomllib.loads(seed_config.user_config(environ, facebook))
 
 
-def test_facebook_is_always_searched_and_eBay_when_its_keys_are_given() -> None:
-    # the plugins read the keys and the login from the environment themselves
-    assert base({})["marketplace"] == {"facebook": {}}
-    assert base(EBAY)["marketplace"] == {"ebay": {}, "facebook": {}}
-    assert base({"EBAY_APP_ID": "a"})["marketplace"] == {"facebook": {}}
+def test_the_base_has_only_unitysvc() -> None:
+    assert set(base()) == UNITYSVC
+
+
+def test_the_users_first_file_has_empty_marketplaces() -> None:
+    # the plugins read the keys and the login from the environment themselves, and the user
+    # deletes the section of a marketplace they do not use
+    assert mine({}) == {"marketplace": {"ebay": {}, "facebook": {}}}
+    assert mine({**EBAY, **FACEBOOK_LOGIN}) == mine({})
 
 
 def test_a_search_city_is_written_when_given() -> None:
-    assert base(FACEBOOK)["marketplace"]["facebook"] == {"search_city": "austin"}
-    assert base({**FACEBOOK, "FACEBOOK_SEARCH_CITY": ""})["marketplace"]["facebook"] == {}
+    assert mine(FACEBOOK)["marketplace"]["facebook"] == {"search_city": "austin"}
+    assert mine({"FACEBOOK_SEARCH_CITY": ""})["marketplace"]["facebook"] == {}
 
 
 def test_image_without_facebook() -> None:
-    assert "facebook" not in seed_config.base_config(FACEBOOK, facebook=False).lower()
-    assert "facebook" not in seed_config.user_config(FACEBOOK, facebook=False).lower()
-
-
-@pytest.mark.parametrize("environ", [{}, {**EBAY, **FACEBOOK}])
-def test_the_users_first_file_changes_nothing(environ: Dict[str, str]) -> None:
-    assert tomllib.loads(seed_config.user_config(environ, True)) == {}
+    assert mine(FACEBOOK, facebook=False) == {"marketplace": {"ebay": {}}}
 
 
 def test_the_first_start_writes_both(tmp_path: Path) -> None:
     seed_config.write_configs(tmp_path, {}, facebook=True)
-    config, mine = tmp_path / "config.toml", tmp_path / "aimm.toml"
-    assert set(tomllib.loads(config.read_text())) == UNITYSVC | {"marketplace"}
+    config, yours = tmp_path / "config.toml", tmp_path / "aimm.toml"
+    assert set(tomllib.loads(config.read_text())) == UNITYSVC
+    assert set(tomllib.loads(yours.read_text())["marketplace"]) == {"ebay", "facebook"}
     # read-only, so that aimm's tools do not offer to edit what the next start replaces
     assert not config.stat().st_mode & stat.S_IWUSR
-    assert mine.stat().st_mode & stat.S_IWUSR
+    assert yours.stat().st_mode & stat.S_IWUSR
 
 
 def test_every_start_writes_config_toml_and_keeps_yours(tmp_path: Path) -> None:
     seed_config.write_configs(tmp_path, {}, facebook=True)
     (tmp_path / "aimm.toml").write_text('[item.tv]\nsearch_phrases = "tv"\n')
     seed_config.write_configs(tmp_path, EBAY, facebook=True)
-    assert "ebay" in tomllib.loads((tmp_path / "config.toml").read_text())["marketplace"]
+    assert set(tomllib.loads((tmp_path / "config.toml").read_text())) == UNITYSVC
     assert (tmp_path / "aimm.toml").read_text() == '[item.tv]\nsearch_phrases = "tv"\n'
 
 
@@ -92,10 +92,10 @@ def test_an_older_config_becomes_your_file(tmp_path: Path) -> None:
     seed_config.write_configs(tmp_path, EBAY, facebook=True)
     mine = (tmp_path / "aimm.toml").read_text()
     assert mine.startswith(OLD)
-    # what you did not have stays off: no email, and no eBay you had taken out
+    # what you did not have stays off: no email, and no marketplace you had taken out
     data = tomllib.loads(mine)
     assert data["email"]["unitysvc"] == {"enabled": False}
-    assert data["marketplace"]["ebay"] == {"enabled": False}
+    assert "marketplace" not in data
     assert "enabled" not in data["ai"]["unitysvc"]
     assert "enabled" not in data["notification"]["unitysvc"]
     assert (tmp_path / "config.toml").read_text().startswith(seed_config.MANAGED)
@@ -125,3 +125,19 @@ def test_the_two_files_make_a_config(tmp_path: Path, monkeypatch: pytest.MonkeyP
         account="aimm",
     )
     assert [c.name for c in config.users["aimm"].channels()] == ["unitysvc"]
+
+
+def test_the_first_file_makes_a_config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # the empty marketplaces load without keys or a login: aimm reads them from the environment
+    monkeypatch.setenv("UNITYSVC_API_KEY", "svcpass_test")
+    seed_config.write_configs(tmp_path, {}, facebook=True)
+    with (tmp_path / "aimm.toml").open("a") as f:
+        f.write('[item.bike]\nsearch_phrases = "bike"\nsearch_city = "77002"\n')
+    config = Config.from_dict(
+        over_system(
+            tomllib.loads((tmp_path / "config.toml").read_text()),
+            tomllib.loads((tmp_path / "aimm.toml").read_text()),
+        ),
+        account="aimm",
+    )
+    assert set(config.marketplace) == {"ebay", "facebook"}
