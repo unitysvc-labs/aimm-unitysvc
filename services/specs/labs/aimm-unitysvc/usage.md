@@ -18,7 +18,7 @@ This app is intended for personal (non-commercial) use and allows a minimum of 3
 
 ## Cost
 
-- **The instance:** $15 a month, billed by the minute while it runs. Stop it when you are not searching. The **pro** channel runs the same instance on the medium size (four cores, 8 GiB) for a heavy browser session or many searches, and costs more: you pay the platform's price of that size while it runs. You can run one instance at a time, so choose the channel when you enroll; both keep the same data folder.
+- **The instance:** $15 a month on the base channel (one core, 2 GiB), or $30 a month on the **pro** channel (two cores, 4 GiB) for a heavy browser session or many searches, billed by the minute while it runs. Stop it when you are not searching. You can run one instance at a time, so choose the channel when you enroll; both keep the same data folder.
 - **AI and notifications:** billed to your account at each service's price. With your own provider key, the gateway is free and the provider bills you. A single `msg-to-*` notification channel, such as `msg-to-discord`, is free.
 
 ## Support
