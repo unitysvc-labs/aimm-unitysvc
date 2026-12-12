@@ -20,6 +20,7 @@
     ]
   },
   "instance_spec": "compose.yaml",
+  "logo": "./logo.png",
   "name": "aimm-unitysvc",
   "payout_price": {
     "description": "100% of the price after the platform's compute cost",
