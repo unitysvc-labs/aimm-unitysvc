@@ -2,7 +2,7 @@
 # repository (docker/); the channel supplies the sign-in and the enrollment's UnitySVC key.
 services:
   aimm:
-    image: ghcr.io/unitysvc-labs/aimm-unitysvc:0.1.6@sha256:86bccbb1a1a54306227e8ca4c709910af000d5717690b6b0af888596cf09d110
+    image: ghcr.io/unitysvc-labs/aimm-unitysvc:0.1.7@sha256:1195ace11ef0f3388fe99fb971f42a586242236db3b974ec0fcd1860d902ed74
     ports:
       - 8467
     volumes:
