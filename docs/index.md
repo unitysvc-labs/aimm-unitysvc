@@ -1,0 +1,96 @@
+# aimm-unitysvc
+
+UnitySVC for [AI Marketplace Monitor](https://github.com/BoPeng/aimm-core) (aimm).
+
+aimm searches marketplaces for the items you describe, has an AI rate the listings it finds,
+and tells you about the good ones. This plugin lets aimm do all of that through UnitySVC, with
+one UnitySVC account and one key:
+
+- **AI**: the AI you chose on your UnitySVC profile rates listings and writes the daily
+  digest: the platform's balanced model by default, or your own OpenAI or Anthropic key. An
+  AI section may name a capability tier instead.
+- **Notifications**: alerts in your UnitySVC inbox and wherever your UnitySVC notification
+  preferences send them, or through a UnitySVC service such as Discord.
+- **Email**: alerts with the listings' photos, and the full daily digest, to your account's
+  address.
+
+## Install
+
+```bash
+pip install aimm-unitysvc
+```
+
+## Docker
+
+[docker-compose/](https://github.com/unitysvc-labs/aimm-unitysvc/blob/main/docker-compose/README.md) runs aimm with this plugin, eBay, the web UI and
+the rest, from the image `ghcr.io/unitysvc-labs/aimm-unitysvc`.
+
+## Your key
+
+Create an API key in your UnitySVC account and set it as `UNITYSVC_API_KEY`. Every UnitySVC
+section uses it unless the section sets its own `api_key`.
+
+To use another UnitySVC gateway (e.g. a staging one), set `UNITYSVC_API_BASE_URL`, or
+`base_url` in a section.
+
+### One key for every section: `[unitysvc]`
+
+Instead of the environment, the config may say it once, in a `[unitysvc]` table:
+
+```toml
+[unitysvc]
+api_key = "${MY_UNITYSVC_KEY}"         # default: the environment variable UNITYSVC_API_KEY
+base_url = "https://api.svcpass.com"   # default: UNITYSVC_API_BASE_URL, else UnitySVC's own
+```
+
+Every UnitySVC `[ai.*]` and `[notification.*]` section that does not set its own key uses
+`api_key`, and the gateway `base_url`.
+
+## Configure
+
+aimm finds the plugin of a section by its type key (`provider` for `[ai.*]`, `type` for
+`[notification.*]`), else by the section's name. So `[ai.unitysvc]` and
+`[ai.mymodel]` with `provider = "unitysvc"` are both UnitySVC, and you can have as many
+sections as you like.
+
+## In the configure chat
+
+With [aimm-configure](https://github.com/BoPeng/aimm-configure) installed, the chat's AI can
+look up what these sections need, without changing anything at UnitySVC:
+`unitysvc.list_models` (the tiers and models of the AI service, and which take images),
+`unitysvc.find_service` (the services that deliver messages, and your enrollments in them,
+for `service`), and `unitysvc.check_key` / `unitysvc.check_channel_key` (whether UnitySVC
+accepts the key).
+
+If `UNITYSVC_API_KEY` is set, the chat also starts with two hints from your UnitySVC profile,
+when you have allowed it to read them (the optional `service:me` access of the hosted
+service): the **location** you gave, and what you want to **buy** (your `buy` intents). The AI
+offers them (a place to search, items to create) and you can ask for anything else. Without the
+key, without your permission, with an empty profile, or when UnitySVC does not answer in a few
+seconds, the chat starts as usual. Your address is never read.
+
+## Hosted
+
+In a hosted aimm (one engine for many users, one configuration file each), the deployment's
+base config has the shared sections:
+
+```toml
+[unitysvc]
+base_url = "https://api.svcpass.com"
+[ai.unitysvc]
+[notification.unitysvc]
+```
+
+A user's own file cannot set a key: aimm rejects any secret in it.
+
+## Testing
+
+`aimm_unitysvc.testing.FakeGateway` is a fake UnitySVC gateway on 127.0.0.1 (AI and
+notification services) that records each request and the key it carried; set it as
+`[unitysvc] base_url`.
+
+## What it provides
+
+- [AI service](ai.md): the AI of your UnitySVC profile, or a capability tier
+- [Notification channel](notification.md): your UnitySVC inbox and preferences, or a UnitySVC service such as Discord
+- [Email](email.md): alerts and the daily digest to your account's address
