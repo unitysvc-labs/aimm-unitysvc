@@ -5,7 +5,7 @@ aimm-core==0.1.3
 aimm-webui==0.1.2
 aimm-configure==0.1.3
 aimm-mcp==0.1.1
-aimm-browser==0.1.2
+aimm-browser==0.1.3
 aimm-ebay==0.1.1
 # left out with --build-arg WITH_FACEBOOK=0
 aimm-facebook==0.1.2
