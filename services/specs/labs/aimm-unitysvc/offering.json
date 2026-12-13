@@ -72,6 +72,7 @@
           "required": false
         },
         {
+          "default": true,
           "justification": "Reads the area and what you want to buy on your profile, to suggest where to search and what to look for. They are only hints: you can search anywhere for anything.",
           "object": "service:me",
           "options": "profile=location&intents=buy",
@@ -222,6 +223,7 @@
           "required": false
         },
         {
+          "default": true,
           "justification": "Reads the area and what you want to buy on your profile, to suggest where to search and what to look for. They are only hints: you can search anywhere for anything.",
           "object": "service:me",
           "options": "profile=location&intents=buy",
