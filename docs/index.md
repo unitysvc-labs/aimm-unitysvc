@@ -30,6 +30,49 @@ the rest, from the image `ghcr.io/unitysvc-labs/aimm-unitysvc`.
 Create an API key in your UnitySVC account and set it as `UNITYSVC_API_KEY`. Every UnitySVC
 section uses it unless the section sets its own `api_key`.
 
+### Make the key scoped
+
+A key made with the default scope can invoke every service of your account, and aimm keeps it in
+its configuration or environment, and on whatever machine runs aimm. Give aimm a key that can do
+only what aimm does, so that a leaked key cannot spend your wallet on anything else. (A
+[hosted aimm](https://unitysvc.com/services/labs/aimm-unitysvc) needs no key from you: the
+platform makes one with exactly the access you approve when you enroll.)
+
+1. In your UnitySVC account, open **Developer > API Keys** and choose to add a key. Name it,
+   for example `aimm`, and set an expiry if you want one.
+2. Open the **JSON** tab of **What this key may do**, and paste this scope instead of the default:
+
+   ```json
+   [
+     {"object": "service:ai", "permissions": ["invoke"]},
+     {"object": "service:notify", "permissions": ["invoke"]},
+     {"object": "service:email", "permissions": ["invoke"]},
+     {"object": "service:me", "permissions": ["read"], "options": "profile=location&intents=buy"}
+   ]
+   ```
+
+3. Create the key and copy it: it is shown once. Set it as `UNITYSVC_API_KEY`.
+4. To revoke it, deactivate the key under **Developer > API Keys**; nothing else changes.
+
+What each entry is for:
+
+| Entry | Used for | If you leave it out |
+| --- | --- | --- |
+| `service:ai` | the AI that rates listings (`[ai.*]`) | the AI sections fail |
+| `service:notify` | alerts to your notification destinations (`[notification.*]`) | notification sections fail |
+| `service:email` | alerts by email, with photos (`[email.*]`) | email sections fail |
+| `service:me` | the configure chat's hints from your profile: your **location** and your `buy` intents, never your address | the chat starts without hints |
+
+Keep only the entries of the sections you use. This is the same access that the hosted service
+asks for when you enroll, and the key can call nothing else: not other services, not your
+account's settings, and not your wallet.
+
+The configure chat's lookups (`unitysvc.check_key` and `unitysvc.find_service`) read your
+enrollments through UnitySVC's API, which this scope does not allow, so they cannot check the key or list your
+enrollments. If you want them, add `{"object": "api:*", "permissions": ["invoke"]}` to a key
+you use only while you configure aimm, and replace it with the scoped key afterwards: `api:*`
+reaches your account's settings and so should not stay on a key that runs unattended.
+
 To use another UnitySVC gateway (e.g. a staging one), set `UNITYSVC_API_BASE_URL`, or
 `base_url` in a section.
 

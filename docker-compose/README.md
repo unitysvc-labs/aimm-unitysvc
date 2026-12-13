@@ -59,7 +59,7 @@ One container per user, each with that user's own settings:
 | Port | `8467` (HTTP; put TLS in front, and keep the `Host` header) |
 | Storage | a persistent volume at `/data`, or the config and history are lost at a restart |
 | `FACEBOOK_USERNAME`, `FACEBOOK_PASSWORD` | the user's Facebook login, which is also the web UI's sign-in; without both, `admin` and the password generated into `/data/webui-password` (a user cannot read it) |
-| `UNITYSVC_API_KEY` | the user's customer API key: AI and notifications are made for and billed to that account |
+| `UNITYSVC_API_KEY` | the user's customer API key: AI and notifications are made for and billed to that account. [Make it scoped](https://github.com/unitysvc-labs/aimm-unitysvc/blob/main/docs/index.md#make-the-key-scoped) to what aimm uses |
 | `UNITYSVC_API_BASE_URL`, `UNITYSVC_API_URL` | only for another gateway and control-plane API (e.g. staging) |
 
 Chromium needs memory and a `/dev/shm` larger than Docker's 64 MB.
