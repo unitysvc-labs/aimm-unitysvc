@@ -152,6 +152,12 @@
           "TIMEZONE": "America/Chicago"
         },
         "ui_schema": {
+          "FACEBOOK_PASSWORD": {
+            "ui:placeholder": "Your Facebook password"
+          },
+          "FACEBOOK_USERNAME": {
+            "ui:placeholder": "Email or phone number"
+          },
           "ui:order": [
             "FACEBOOK_USERNAME",
             "FACEBOOK_PASSWORD",
@@ -296,6 +302,12 @@
           "TIMEZONE": "America/Chicago"
         },
         "ui_schema": {
+          "FACEBOOK_PASSWORD": {
+            "ui:placeholder": "Your Facebook password"
+          },
+          "FACEBOOK_USERNAME": {
+            "ui:placeholder": "Email or phone number"
+          },
           "ui:order": [
             "FACEBOOK_USERNAME",
             "FACEBOOK_PASSWORD",
