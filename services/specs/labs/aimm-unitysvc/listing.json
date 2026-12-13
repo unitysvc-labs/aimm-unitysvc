@@ -44,7 +44,7 @@
       }
     },
     "default": "base",
-    "description": "$15 / month on the base channel, $30 / month on the pro channel | For a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching",
+    "description": "$15 - $30 / month | For a long-running computing instance, billed by the minute, so you pay only while it runs: stop it when you are not actively searching",
     "type": "channel"
   },
   "name": "labs/aimm-unitysvc",
