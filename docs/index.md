@@ -14,6 +14,35 @@ one UnitySVC account and one key:
 - **Email**: alerts with the listings' photos, and the full daily digest, to your account's
   address.
 
+## How it works
+
+UnitySVC is a marketplace of services that you call with one key. Your account has three
+services that aimm uses, and aimm only **calls** them: what each does is **chosen on the
+platform**, on your profile and in your notification preferences, so changing your AI or where
+alerts go needs no change in aimm's settings, and aimm's configuration holds no AI key, bot
+token or mail password.
+
+```mermaid
+flowchart LR
+  aimm["aimm<br/>(your UNITYSVC_API_KEY)"] --> ai["ai"] --> models["the platform's models,<br/>or your own provider key"]
+  aimm --> notify["notify"] --> channels["your inbox and dozens of<br/>channels: Discord, Slack,<br/>Telegram, SMS, ..."]
+  aimm --> email["email"] --> addresses["your account's address,<br/>and a copy elsewhere"]
+```
+
+- **`ai`** rates the listings. By default it uses the platform's balanced model, paid from
+  your wallet by use. To use your own provider (OpenAI, Anthropic and others) instead, save its
+  key under **Developer > Secrets** and choose that provider's model on your profile. The
+  provider then bills you directly.
+- **`notify`** delivers the alerts. Choose where on your profile: your UnitySVC inbox always
+  gets them, and you can add any of dozens of channels, such as Discord, Slack, Telegram or
+  SMS. Add or change a channel there, not in aimm.
+- **`email`** sends the alerts with the photos, and the daily digest, to your account's verified
+  address by default, and a copy to another address if you choose one in your preferences. For
+  a mail server of your own, use an `[email.<name>]` section instead.
+
+The sections below show how aimm refers to them, and [Make the key scoped](#make-the-key-scoped)
+shows how to give aimm a key that can call only these services.
+
 ## Install
 
 ```bash
