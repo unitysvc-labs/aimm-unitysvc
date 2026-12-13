@@ -35,10 +35,12 @@ flowchart LR
   provider then bills you directly.
 - **`notify`** delivers the alerts. Choose where on your profile: your UnitySVC inbox always
   gets them, and you can add any of dozens of channels, such as Discord, Slack, Telegram or
-  SMS. Add or change a channel there, not in aimm.
+  SMS. Add or change a channel there, not in aimm. To reach several channels with each alert,
+  name a UnitySVC broadcast (one name that fans a message out to up to 10 services) as your
+  destination, or give aimm several `[notification.<name>]` sections.
 - **`email`** sends the alerts with the photos, and the daily digest, to your account's verified
   address by default, and a copy to another address if you choose one in your preferences. For
-  a mail server of your own, use an `[email.<name>]` section instead.
+  more addresses, or a mail server of your own, add an `[email.<name>]` section for each.
 
 The sections below show how aimm refers to them, and [Make the key scoped](#make-the-key-scoped)
 shows how to give aimm a key that can call only these services.
