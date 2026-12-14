@@ -109,8 +109,6 @@
           "AIMM_FACEBOOK_MIN_SEARCH_INTERVAL": "30m",
           "EBAY_APP_ID": "${ secrets.EBAY_APP_ID }",
           "EBAY_CERT_ID": "${ secrets.EBAY_CERT_ID }",
-          "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
-          "FACEBOOK_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "TZ": "{{ params.TIMEZONE }}",
           "UNITYSVC_API_KEY": "{{ enrollment.apikey }}"
         }
@@ -118,20 +116,6 @@
       "params": {
         "schema": {
           "properties": {
-            "FACEBOOK_PASSWORD": {
-              "description": "The password of your Facebook account. It is also the password of your instance's web UI, and cannot be shown again. If Facebook asks for a CAPTCHA or a code, you finish it yourself in the web UI's Browser page.",
-              "format": "password",
-              "minLength": 4,
-              "title": "Facebook password",
-              "type": "string",
-              "writeOnly": true
-            },
-            "FACEBOOK_USERNAME": {
-              "description": "The email or phone number of your Facebook account. aimm uses this account to sign in to Facebook, and the same username and password sign you in to your instance's web UI, so keep them. Facebook may still ask for a CAPTCHA or a code, which you finish yourself in the web UI's Browser page.",
-              "minLength": 4,
-              "title": "Facebook username",
-              "type": "string"
-            },
             "TIMEZONE": {
               "default": "America/Chicago",
               "description": "For the daily digest, for example Europe/London.",
@@ -141,27 +125,15 @@
             }
           },
           "required": [
-            "FACEBOOK_USERNAME",
-            "FACEBOOK_PASSWORD",
             "TIMEZONE"
           ],
           "type": "object"
         },
         "testing_defaults": {
-          "FACEBOOK_PASSWORD": "unitysvc-ops-test-password-0001",
-          "FACEBOOK_USERNAME": "ops-test@example.com",
           "TIMEZONE": "America/Chicago"
         },
         "ui_schema": {
-          "FACEBOOK_PASSWORD": {
-            "ui:placeholder": "Your Facebook password"
-          },
-          "FACEBOOK_USERNAME": {
-            "ui:placeholder": "Email or phone number"
-          },
           "ui:order": [
-            "FACEBOOK_USERNAME",
-            "FACEBOOK_PASSWORD",
             "TIMEZONE",
             "*"
           ]
@@ -260,8 +232,6 @@
           "AIMM_FACEBOOK_MIN_SEARCH_INTERVAL": "30m",
           "EBAY_APP_ID": "${ secrets.EBAY_APP_ID }",
           "EBAY_CERT_ID": "${ secrets.EBAY_CERT_ID }",
-          "FACEBOOK_PASSWORD": "{{ params.FACEBOOK_PASSWORD }}",
-          "FACEBOOK_USERNAME": "{{ params.FACEBOOK_USERNAME }}",
           "TZ": "{{ params.TIMEZONE }}",
           "UNITYSVC_API_KEY": "{{ enrollment.apikey }}"
         }
@@ -269,20 +239,6 @@
       "params": {
         "schema": {
           "properties": {
-            "FACEBOOK_PASSWORD": {
-              "description": "The password of your Facebook account. It is also the password of your instance's web UI, and cannot be shown again. If Facebook asks for a CAPTCHA or a code, you finish it yourself in the web UI's Browser page.",
-              "format": "password",
-              "minLength": 4,
-              "title": "Facebook password",
-              "type": "string",
-              "writeOnly": true
-            },
-            "FACEBOOK_USERNAME": {
-              "description": "The email or phone number of your Facebook account. aimm uses this account to sign in to Facebook, and the same username and password sign you in to your instance's web UI, so keep them. Facebook may still ask for a CAPTCHA or a code, which you finish yourself in the web UI's Browser page.",
-              "minLength": 4,
-              "title": "Facebook username",
-              "type": "string"
-            },
             "TIMEZONE": {
               "default": "America/Chicago",
               "description": "For the daily digest, for example Europe/London.",
@@ -292,27 +248,15 @@
             }
           },
           "required": [
-            "FACEBOOK_USERNAME",
-            "FACEBOOK_PASSWORD",
             "TIMEZONE"
           ],
           "type": "object"
         },
         "testing_defaults": {
-          "FACEBOOK_PASSWORD": "unitysvc-ops-test-password-0001",
-          "FACEBOOK_USERNAME": "ops-test@example.com",
           "TIMEZONE": "America/Chicago"
         },
         "ui_schema": {
-          "FACEBOOK_PASSWORD": {
-            "ui:placeholder": "Your Facebook password"
-          },
-          "FACEBOOK_USERNAME": {
-            "ui:placeholder": "Email or phone number"
-          },
           "ui:order": [
-            "FACEBOOK_USERNAME",
-            "FACEBOOK_PASSWORD",
             "TIMEZONE",
             "*"
           ]

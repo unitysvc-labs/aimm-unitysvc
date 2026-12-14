@@ -5,7 +5,7 @@ its web UI, configure chat and MCP server, the UnitySVC AI and notifications of 
 repository, eBay, Facebook Marketplace, and the browser Facebook needs (Chromium on a virtual
 display, shown on the web UI's Browser page for a login or a CAPTCHA).
 
-The Facebook plugin logs in with your own account: Facebook's terms govern what you do with it.
+The Facebook plugin searches without logging in; if you log in yourself, Facebook's terms govern what you do with your account.
 
 - `docker-compose.yml`: aimm, its web UI on port 8467, and its data in `./data`. Use it as is.
 - `.env.example`: copy it to `.env` and fill in your keys and settings.
@@ -25,7 +25,7 @@ cp .env.example .env && chmod 600 .env   # then edit .env
 docker compose up -d
 ```
 
-Open <http://localhost:8467> and sign in with `FACEBOOK_USERNAME` and `FACEBOOK_PASSWORD`.
+Open <http://localhost:8467> and sign in with `AIMM_WEBUI_USERNAME` and `AIMM_WEBUI_PASSWORD`.
 Without them, sign in as `admin` with the password generated in `data/webui-password`.
 Add what to look for in the web UI, or with the configure chat:
 
@@ -38,9 +38,9 @@ The configuration is two files in `data/`:
 - `config.toml`: UnitySVC as the AI, the notification channel and the email. The container writes
   it at every start, and it is read-only.
 - `aimm.toml`: your settings, laid over it. It starts with empty eBay and Facebook Marketplace
-  sections: aimm reads the eBay keys and the Facebook login from the environment, so delete the
-  section of a marketplace you do not use. Without a Facebook login you log in yourself, on the
-  web UI's Browser page. The web UI and the configure chat edit this one, and
+  sections: aimm reads the eBay keys from the environment, so delete the section of a marketplace you
+  do not use. aimm searches Facebook without logging in; to log in for better results, pause
+  aimm, log in on the web UI's Browser page, and resume. The web UI and the configure chat edit this one, and
   `aimm` commands in the container use it. To change a section of `config.toml`, repeat its header
   here with the new option, such as `enabled = false`.
 
@@ -58,7 +58,7 @@ One container per user, each with that user's own settings:
 | --- | --- |
 | Port | `8467` (HTTP; put TLS in front, and keep the `Host` header) |
 | Storage | a persistent volume at `/data`, or the config and history are lost at a restart |
-| `FACEBOOK_USERNAME`, `FACEBOOK_PASSWORD` | the user's Facebook login, which is also the web UI's sign-in; without both, `admin` and the password generated into `/data/webui-password` (a user cannot read it) |
+| `AIMM_WEBUI_USERNAME`, `AIMM_WEBUI_PASSWORD` | the web UI's sign-in; without both, `admin` and the password generated into `/data/webui-password` (a user cannot read it) |
 | `UNITYSVC_API_KEY` | the user's customer API key: AI and notifications are made for and billed to that account. [Make it scoped](https://github.com/unitysvc-labs/aimm-unitysvc/blob/main/docs/index.md#make-the-key-scoped) to what aimm uses |
 | `UNITYSVC_API_BASE_URL`, `UNITYSVC_API_URL` | only for another gateway and control-plane API (e.g. staging) |
 

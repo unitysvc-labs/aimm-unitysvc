@@ -4,8 +4,8 @@
   read-only.
 - ``aimm.toml``: the user's own file, laid over it (``aimm --config``), written once. It starts
   with the eBay and Facebook Marketplace sections, empty: the plugins read EBAY_APP_ID,
-  EBAY_CERT_ID, FACEBOOK_USERNAME and FACEBOOK_PASSWORD from the environment, and a user who
-  does not use one deletes its section. The web UI and the configure chat edit it, and aimm
+  EBAY_CERT_ID from the environment (Facebook needs no login), and a user who does not use
+  one deletes its section. The web UI and the configure chat edit it, and aimm
   keeps the account ``aimm``'s database, log and Facebook login under that name.
 
 A ``config.toml`` of an earlier image was the user's file: it becomes ``aimm.toml``.
@@ -52,10 +52,9 @@ YOURS = """\
 """
 
 MARKETPLACES = """\
-# The marketplaces to search. aimm reads the eBay keys (EBAY_APP_ID, EBAY_CERT_ID) and the
-# Facebook login (FACEBOOK_USERNAME, FACEBOOK_PASSWORD) from the environment; delete the
-# section of one you do not use. Without a Facebook login you log in yourself, on the web UI's
-# Browser page.
+# The marketplaces to search. aimm reads the eBay keys (EBAY_APP_ID, EBAY_CERT_ID) from the
+# environment; delete the section of one you do not use. Facebook is searched without logging
+# in; to log in for better results, pause aimm, log in on the web UI's Browser page, and resume.
 [marketplace.ebay]
 """
 
