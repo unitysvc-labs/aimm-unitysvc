@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Dict
 
 SCRIPT = Path(__file__).resolve().parents[1] / "docker" / "aimm-start.sh"
-OPTIONAL = ("EBAY_APP_ID", "EBAY_CERT_ID", "FACEBOOK_USERNAME", "FACEBOOK_PASSWORD")
+OPTIONAL = ("EBAY_APP_ID", "EBAY_CERT_ID")
 
 
 def variables_after_start(environ: Dict[str, str]) -> Dict[str, str]:
@@ -28,30 +28,22 @@ def test_given_values_are_kept() -> None:
     assert {name: got.get(name) for name in OPTIONAL} == given
 
 
-LOGIN = {"FACEBOOK_USERNAME": "me@example.com", "FACEBOOK_PASSWORD": "secret"}
-WEBUI = ("AIMM_WEBUI_USERNAME", "AIMM_WEBUI_PASSWORD")
+WEBUI = {"AIMM_WEBUI_USERNAME": "someone", "AIMM_WEBUI_PASSWORD": "else"}
 
 
-def test_the_facebook_login_is_the_web_ui_sign_in() -> None:
-    got = variables_after_start(LOGIN)
-    assert (got["AIMM_WEBUI_USERNAME"], got["AIMM_WEBUI_PASSWORD"]) == tuple(LOGIN.values())
+def test_web_ui_sign_in_variables_reach_aimm() -> None:
+    # the web UI reads them itself, and the image adds none of its own
+    got = variables_after_start(WEBUI)
+    assert {name: got.get(name) for name in WEBUI} == WEBUI
+    assert not {name for name in variables_after_start({}) if name.startswith("AIMM_WEBUI")}
 
 
-def test_web_ui_variables_are_not_taken() -> None:
-    given = {"AIMM_WEBUI_USERNAME": "someone", "AIMM_WEBUI_PASSWORD": "else"}
-    assert not set(WEBUI) & set(variables_after_start(given))
-    # a login overrides them
-    got = variables_after_start({**given, **LOGIN})
-    assert got["AIMM_WEBUI_USERNAME"] == "me@example.com"
-
-
-def test_half_a_login_leaves_the_web_ui_defaults() -> None:
-    for half in (
-        {"FACEBOOK_USERNAME": "u"},
-        {"FACEBOOK_PASSWORD": "p"},
-        dict.fromkeys(OPTIONAL, "none"),
-    ):
-        assert not set(WEBUI) & set(variables_after_start(half))
+def test_facebook_variables_are_left_alone() -> None:
+    # aimm does not log in to Facebook: nothing is made of a username or password
+    given = {"FACEBOOK_USERNAME": "u", "FACEBOOK_PASSWORD": "none"}
+    got = variables_after_start(given)
+    assert {name: got.get(name) for name in given} == given
+    assert not set(WEBUI) & set(got)
 
 
 WRAPPER = SCRIPT.with_name("aimm-wrapper.sh")
