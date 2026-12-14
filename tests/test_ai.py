@@ -172,6 +172,17 @@ def test_a_request_with_the_photo(sessions: List[FakeSession]) -> None:
     assert sessions[0].posts[0]["timeout"] == unitysvc_ai.DEFAULT_TIMEOUT
 
 
+def test_a_request_with_several_photos(sessions: List[FakeSession]) -> None:
+    ai = backend()
+    ai.connect()
+    first = ListingImage("image/jpeg", base64.b64encode(b"first").decode())
+    second = ListingImage("image/jpeg", base64.b64encode(b"second").decode())
+    ai.complete("system", "prompt", first, images=[second])
+    content = sessions[0].posts[0]["json"]["messages"][1]["content"]
+    assert [part["type"] for part in content] == ["text", "image_url", "image_url"]
+    assert [part["image_url"]["url"] for part in content[1:]] == [first.data_url, second.data_url]
+
+
 def test_token_usage_is_reported(sessions: List[FakeSession]) -> None:
     ai = backend()
     ai.connect()

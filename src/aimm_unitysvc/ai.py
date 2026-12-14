@@ -5,7 +5,7 @@ and UnitySVC picks the model and provider behind it, failing over when one is do
 """
 
 from dataclasses import dataclass
-from typing import Any, ClassVar, Dict, List, Mapping, Type
+from typing import Any, ClassVar, Dict, List, Mapping, Sequence, Type
 from urllib.parse import urlsplit
 
 import requests  # type: ignore
@@ -51,6 +51,8 @@ class UnitySVCBackend(SharedSection, AIBackend):
     """UnitySVC's AI: the user's own choice (``/ai``), or a tier of the ``llm`` service."""
 
     display_name = "UnitySVC"
+    # `use_images = 3` sends up to three photos: one image_url part for each
+    multiple_images = True
     type_description = (
         "UnitySVC's AI gateway: choose a capability tier, UnitySVC picks the model and fails over"
     )
@@ -146,15 +148,19 @@ class UnitySVCBackend(SharedSection, AIBackend):
         prompt: str,
         image: ListingImage | None = None,
         timeout: float | None = None,
+        images: Sequence[ListingImage] = (),
     ) -> str:
         content: str | List[Dict[str, Any]] = prompt
         if image is not None:
             content = [
                 {"type": "text", "text": prompt},
-                {
-                    "type": "image_url",
-                    "image_url": {"url": image.data_url, "detail": self.config.image_detail},
-                },
+                *(
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": x.data_url, "detail": self.config.image_detail},
+                    }
+                    for x in (image, *images)
+                ),
             ]
         response = self.client.post(
             self.url,
