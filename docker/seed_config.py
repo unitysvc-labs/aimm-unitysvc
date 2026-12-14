@@ -11,11 +11,10 @@
 A ``config.toml`` of an earlier image was the user's file: it becomes ``aimm.toml``.
 """
 
-import json
 import os
 import sys
 from pathlib import Path
-from typing import Any, Dict, Mapping
+from typing import Any, Dict
 
 if sys.version_info >= (3, 11):
     import tomllib
@@ -79,15 +78,14 @@ def base_config() -> str:
     return "\n".join([f"{MANAGED}\n", UNITYSVC])
 
 
-def user_config(environ: Mapping[str, str], facebook: bool) -> str:
-    """The first aimm.toml: the marketplaces, empty, and how to say what to look for."""
+def user_config(facebook: bool) -> str:
+    """The first aimm.toml: the marketplaces, empty, and how to say what to look for.
+
+    Where to search is each item's ``search_city`` (or the marketplace's), set here in the file.
+    """
     parts = [YOURS, MARKETPLACES]
     if facebook:
-        city = environ.get("FACEBOOK_SEARCH_CITY")
-        # a TOML basic string is written as a JSON string is
-        parts.append(
-            "[marketplace.facebook]\n" + (f"search_city = {json.dumps(city)}\n" if city else "")
-        )
+        parts.append("[marketplace.facebook]\n")
     parts.append(ITEM)
     return "\n".join(parts)
 
@@ -123,7 +121,7 @@ def _write(path: Path, text: str, mode: int) -> None:
     os.replace(new, path)
 
 
-def write_configs(home: Path, environ: Mapping[str, str], facebook: bool) -> None:
+def write_configs(home: Path, facebook: bool) -> None:
     base_path, mine = home / BASE, home / MINE
     base = base_config()
     if not mine.exists():
@@ -132,7 +130,7 @@ def write_configs(home: Path, environ: Mapping[str, str], facebook: bool) -> Non
             _write(mine, adopted(old, base), 0o600)
             print(f"aimm: your settings moved from {base_path} to {mine}")
         else:
-            _write(mine, user_config(environ, facebook), 0o600)
+            _write(mine, user_config(facebook), 0o600)
             print(f"aimm: wrote a starter file to {mine}")
     # the Facebook login saved before there were accounts
     session = home / "facebook-session.json"
@@ -148,7 +146,7 @@ def main() -> None:
         facebook = True
     except ImportError:
         facebook = False
-    write_configs(Path(os.environ.get("AIMM_HOME", "/data")), os.environ, facebook)
+    write_configs(Path(os.environ.get("AIMM_HOME", "/data")), facebook)
 
 
 if __name__ == "__main__":
