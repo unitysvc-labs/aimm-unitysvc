@@ -75,8 +75,8 @@ def _ebay_ready(environ: Mapping[str, str]) -> bool:
 
 
 def _facebook_ready(environ: Mapping[str, str]) -> bool:
-    # a login is optional (aimm-facebook 0.1.3): without one the user logs in by hand, in the
-    # browser, so a given username or password is what asks for the section
+    # a login is optional (aimm-facebook 0.1.3): without one aimm searches Facebook as a visitor,
+    # so a given username or password is only what asks for the section
     return bool(environ.get("FACEBOOK_USERNAME") or environ.get("FACEBOOK_PASSWORD"))
 
 
@@ -110,7 +110,7 @@ def user_config(environ: Mapping[str, str], facebook: bool) -> str:
         why = (
             "Facebook Marketplace: uncomment it, and set search_city here or in each item (the code\n"
             "# after /marketplace/ in a Marketplace URL). Give FACEBOOK_USERNAME and FACEBOOK_PASSWORD to have\n"
-            "# aimm enter them; without them you log in yourself, on the web UI's Browser page"
+            "# aimm log in; without them it searches without logging in (fewer listings, no seller details)"
         )
         city = environ.get("FACEBOOK_SEARCH_CITY") or "houston"
         parts.append(commented(_facebook_section(city), why))
