@@ -12,6 +12,7 @@
       "Web UI, configure chat, MCP server and a view of the browser for logins and CAPTCHAs"
     ],
     "links": {
+      "app_url": "https://aimm.unitysvc.app",
       "homepage": "https://github.com/unitysvc-labs/aimm-unitysvc",
       "source_code": "https://github.com/unitysvc-labs/aimm-unitysvc"
     },
